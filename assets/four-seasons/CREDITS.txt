@@ -1,0 +1,16 @@
+Four Seasons Observatory / FourSeasonsTA
+Unreal Engine 5.7.4, L_ForestWorld.
+
+All images are original editor Play In Editor captures from this project.
+Web copies are resized WebP exports; source filenames and hashes are in capture-manifest.json.
+
+Lin Zhuona: effect requirements, visual feedback, parameter review and acceptance.
+Codex / AI assistance: Blueprint and material implementation, integration and testing.
+Environment models and textures use external assets.
+Modular Rural Cabins: Maarten Hof, via Fab.
+Scene assets are shown in context; the technical-art study concerns environmental responses and camera effects.
+
+Implementation evidence: INTERACTION_QUICKSTART.md, INTERACTION_EXPANSION.md,
+WATERLINE_FIX.md, WET_LENS.md, GRASS_IDLE_RECOVERY_20260927.md, assets_manifest.csv.
+Weather/interaction captures: September 2026. Wet-lens records: October 2026.
+Validation scope: documented editor PIE checks. GPU performance and a packaged build remain unverified.

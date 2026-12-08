@@ -1,0 +1,90 @@
+[
+  {
+    "file": "waterline.webp",
+    "source": "waterline-half.png",
+    "source_sha256": "8422447cb4532126691bf051c447a3f401d174fec762bf7959add9e162f3a405",
+    "width": 1600,
+    "height": 986,
+    "caption": "A half-submerged camera: the cabin above water and the pond below, in one view."
+  },
+  {
+    "file": "spring.webp",
+    "source": "interaction-season-spring.png",
+    "source_sha256": "283bc88ac8e16cb1fd0748a3b9b852354019953e621830c8a48d90440c082512",
+    "width": 1600,
+    "height": 986,
+    "caption": "Spring / mist and soft light."
+  },
+  {
+    "file": "summer.webp",
+    "source": "interaction-season-summer.png",
+    "source_sha256": "5f1294e38356131609e9eb0e58d991843f6f151c8b2cfb309e56ee985aa7932e",
+    "width": 1600,
+    "height": 986,
+    "caption": "Summer / clear weather and a drying surface."
+  },
+  {
+    "file": "autumn.webp",
+    "source": "interaction-season-autumn.png",
+    "source_sha256": "d9aac72eb0407117443a73cf6ac2fdb09fdfd201376b2dd1381a7a2cde043b89",
+    "width": 1600,
+    "height": 986,
+    "caption": "Autumn / rain and wet ground."
+  },
+  {
+    "file": "winter.webp",
+    "source": "interaction-season-winter.png",
+    "source_sha256": "eb4baacb34db167f4e82ae7a86a68a7dc59409103906cc92c2a9a13875da730e",
+    "width": 1600,
+    "height": 986,
+    "caption": "Winter / snowfall and accumulating surface snow."
+  },
+  {
+    "file": "tilted.webp",
+    "source": "waterline-tilted.png",
+    "source_sha256": "862925fd337c4c6412e522dee5c20d92287429d9d8505ec3b3192891e89dbb4f",
+    "width": 1600,
+    "height": 986,
+    "caption": "The waterline follows the camera when the view tilts."
+  },
+  {
+    "file": "underwater.webp",
+    "source": "waterline-player-camera.png",
+    "source_sha256": "eaa1470d6330250c079be0b99b1b3e5280fbad0d66a0a7dbe3c137b01db0460d",
+    "width": 1600,
+    "height": 986,
+    "caption": "Underwater from the actual player camera, with the ball and the underside of the water surface visible."
+  },
+  {
+    "file": "ripples.webp",
+    "source": "w03-livedin-ripple-final-pie.png",
+    "source_sha256": "f9a750193438ba0fbf6ca15a3b2ccf09404dfbfe8f691375ee4c5a474d04d9b3",
+    "width": 1600,
+    "height": 552,
+    "caption": "Shallow-water contact produces circular ripples around the ball."
+  },
+  {
+    "file": "grass.webp",
+    "source": "grass-idle-ab-moving-20260927.png",
+    "source_sha256": "bce9fad1882327e4d2cc54192e9af893b8a300d98bc8302dd17ea33ce689d5cb",
+    "width": 1600,
+    "height": 986,
+    "caption": "Grass bends around the moving contact source; grounded state and speed control the response."
+  },
+  {
+    "file": "snow.webp",
+    "source": "interaction-snow-tracks.png",
+    "source_sha256": "12fb0183c23207a6d7a48b43a97e3f4ea1b1f51903922742a834e3208751f69a",
+    "width": 1600,
+    "height": 986,
+    "caption": "Persistent snow tracks record the ball’s path through the courtyard."
+  },
+  {
+    "file": "wetlens.webp",
+    "source": "wetlens-edges-exit.png",
+    "source_sha256": "49cdc21a738c355a8fa04340df0622f3cca9c1a6c69be2a5a87e087332c90d04",
+    "width": 1600,
+    "height": 986,
+    "caption": "After leaving the water, droplets remain on the wet parts of the lens and fade over time."
+  }
+]
