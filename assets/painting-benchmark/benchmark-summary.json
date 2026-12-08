@@ -1,0 +1,1744 @@
+{
+  "environment": {
+    "utc": "2026-10-30T14:46:00.6803105Z",
+    "unity": "2022.3.62f3",
+    "os": "Windows 11  (10.0.26300) 64bit",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "driver": "Direct3D 11.0 [level 11.1]",
+    "graphicsApi": "Direct3D11",
+    "sourceScene": "Assets/Scenes/GameScenes/5_ShaderStudy_Cartoon.unity",
+    "sourceRoom": "Assets/Prefabs/MapTile/class1_lighted.prefab",
+    "product": "OHNO_RenderBenchmark",
+    "cpuThreads": 20,
+    "ramMb": 32491,
+    "vramMb": 7956,
+    "width": 1920,
+    "height": 1080,
+    "msaa": 4,
+    "rendererCount": 469,
+    "mappedSlots": 250,
+    "repeats": 3,
+    "renderScale": 1.0,
+    "warmupSeconds": 20.0,
+    "sampleSeconds": 60.0,
+    "development": false,
+    "frameTimingEnabled": true,
+    "vSync": false,
+    "frameCap": false,
+    "cameraMsaa": true,
+    "postProcessing": true,
+    "frozenCollectibleSparks": 420,
+    "gpuCaptureEveryNthFrame": 4,
+    "frozenGameTime": 0.03672249987721443,
+    "collectibles": "Original Glow material, original Bloom volume, and one frozen snapshot from the original CollectibleFlowVfx.",
+    "workload": "Frozen authored room and character; deterministic 20-second camera loop. Rendering fixture, not full gameplay.",
+    "order": "round 1: 0,1,2,3; round 2: 3,2,1,0; round 3: 1,3,0,2"
+  },
+  "completed": {
+    "completed": true,
+    "errors": 0,
+    "utc": "2026-10-30T15:02:12.0254471Z"
+  },
+  "aggregation": "Median of run medians; P95/P99 are medians of per-run percentiles; paired reductions compare the same round. Frame series excludes the first row. Separate deduplicated FTM series excludes four boundary timings at each end; asynchronous timing counts may differ from frame counts.",
+  "runs": [
+    {
+      "file": "Round1_Case0.csv",
+      "round": 1,
+      "condition": 0,
+      "name": "Baseline",
+      "recorded_rows": 21455,
+      "analyzed_rows": 21454,
+      "unique_timing_rows": 21459,
+      "analyzed_timing_rows": 21451,
+      "gpu_valid_fraction": 0.6961447018787003,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 21454,
+          "median": 2.37785,
+          "p95": 6.71527499999999,
+          "p99": 10.312325000000008,
+          "min": 0.7914,
+          "max": 21.1859
+        },
+        "gpu_ms": {
+          "count": 14933,
+          "median": 0.80896,
+          "p95": 1.138688,
+          "p99": 3.388416,
+          "min": 0.723968,
+          "max": 5.71392
+        },
+        "cpu_frame_ms": {
+          "count": 21451,
+          "median": 2.3742,
+          "p95": 6.69725,
+          "p99": 10.30555,
+          "min": 0.804,
+          "max": 21.2429
+        },
+        "cpu_main_ms": {
+          "count": 21451,
+          "median": 2.299,
+          "p95": 6.638,
+          "p99": 10.26315,
+          "min": 0.7977,
+          "max": 21.2121
+        },
+        "present_wait_ms": {
+          "count": 21451,
+          "median": 0.0012,
+          "p95": 0.2128,
+          "p99": 0.32455,
+          "min": 0.0005,
+          "max": 1.2318
+        },
+        "cpu_render_ms": {
+          "count": 21451,
+          "median": 0.5113,
+          "p95": 1.12705,
+          "p99": 1.37865,
+          "min": 0.225,
+          "max": 2.4293
+        },
+        "draw_calls": {
+          "count": 21454,
+          "median": 778.0,
+          "p95": 799.0,
+          "p99": 802.0,
+          "min": 739.0,
+          "max": 803.0
+        },
+        "batches": {
+          "count": 21454,
+          "median": 355.0,
+          "p95": 370.0,
+          "p99": 374.0,
+          "min": 324.0,
+          "max": 376.0
+        },
+        "triangles": {
+          "count": 21454,
+          "median": 212631.0,
+          "p95": 230698.0,
+          "p99": 230850.0,
+          "min": 159120.0,
+          "max": 230850.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round1_Case1.csv",
+      "round": 1,
+      "condition": 1,
+      "name": "Pencil only",
+      "recorded_rows": 33582,
+      "analyzed_rows": 33581,
+      "unique_timing_rows": 33586,
+      "analyzed_timing_rows": 33578,
+      "gpu_valid_fraction": 0.737953421883376,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 33581,
+          "median": 1.7513,
+          "p95": 2.744,
+          "p99": 3.4212599999999918,
+          "min": 0.8128,
+          "max": 5.9669
+        },
+        "gpu_ms": {
+          "count": 24779,
+          "median": 0.786432,
+          "p95": 0.930816,
+          "p99": 1.1501772800000012,
+          "min": 0.704512,
+          "max": 1.712128
+        },
+        "cpu_frame_ms": {
+          "count": 33578,
+          "median": 1.7514500000000002,
+          "p95": 2.730915,
+          "p99": 3.404361000000002,
+          "min": 0.8207,
+          "max": 5.8862
+        },
+        "cpu_main_ms": {
+          "count": 33578,
+          "median": 1.7437,
+          "p95": 2.667189999999999,
+          "p99": 3.3353840000000026,
+          "min": 0.8139,
+          "max": 5.8648
+        },
+        "present_wait_ms": {
+          "count": 33578,
+          "median": 0.0009,
+          "p95": 0.1939,
+          "p99": 0.2654920000000013,
+          "min": 0.0005,
+          "max": 1.9513
+        },
+        "cpu_render_ms": {
+          "count": 33578,
+          "median": 0.43745,
+          "p95": 0.5664,
+          "p99": 0.8367600000000065,
+          "min": 0.23,
+          "max": 1.6411
+        },
+        "draw_calls": {
+          "count": 33581,
+          "median": 777.0,
+          "p95": 799.0,
+          "p99": 803.0,
+          "min": 739.0,
+          "max": 803.0
+        },
+        "batches": {
+          "count": 33581,
+          "median": 354.0,
+          "p95": 370.0,
+          "p99": 374.0,
+          "min": 324.0,
+          "max": 376.0
+        },
+        "triangles": {
+          "count": 33581,
+          "median": 212223.0,
+          "p95": 230698.0,
+          "p99": 230850.0,
+          "min": 159120.0,
+          "max": 230850.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round1_Case2.csv",
+      "round": 1,
+      "condition": 2,
+      "name": "Skip SSAO only",
+      "recorded_rows": 32418,
+      "analyzed_rows": 32417,
+      "unique_timing_rows": 32422,
+      "analyzed_timing_rows": 32414,
+      "gpu_valid_fraction": 0.7138273585487752,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 32417,
+          "median": 1.7411,
+          "p95": 3.1715199999999997,
+          "p99": 6.5782560000000005,
+          "min": 0.7463,
+          "max": 20.0486
+        },
+        "gpu_ms": {
+          "count": 23138,
+          "median": 0.708608,
+          "p95": 0.8992255999999977,
+          "p99": 1.186437120000001,
+          "min": 0.592896,
+          "max": 4.726784
+        },
+        "cpu_frame_ms": {
+          "count": 32414,
+          "median": 1.7429999999999999,
+          "p95": 3.1592049999999996,
+          "p99": 6.554413999999998,
+          "min": 0.7581,
+          "max": 20.2041
+        },
+        "cpu_main_ms": {
+          "count": 32414,
+          "median": 1.73435,
+          "p95": 3.098244999999999,
+          "p99": 6.496730999999988,
+          "min": 0.7506,
+          "max": 20.1948
+        },
+        "present_wait_ms": {
+          "count": 32414,
+          "median": 0.0009,
+          "p95": 0.1514,
+          "p99": 0.21687399999999982,
+          "min": 0.0005,
+          "max": 1.3882
+        },
+        "cpu_render_ms": {
+          "count": 32414,
+          "median": 0.3838,
+          "p95": 0.5487699999999998,
+          "p99": 0.8390349999999994,
+          "min": 0.1845,
+          "max": 2.8986
+        },
+        "draw_calls": {
+          "count": 32417,
+          "median": 481.0,
+          "p95": 491.0,
+          "p99": 494.0,
+          "min": 456.0,
+          "max": 494.0
+        },
+        "batches": {
+          "count": 32417,
+          "median": 245.0,
+          "p95": 257.0,
+          "p99": 261.0,
+          "min": 227.0,
+          "max": 262.0
+        },
+        "triangles": {
+          "count": 32417,
+          "median": 134325.0,
+          "p95": 155362.0,
+          "p99": 155514.0,
+          "min": 101759.0,
+          "max": 155514.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round1_Case3.csv",
+      "round": 1,
+      "condition": 3,
+      "name": "Combined",
+      "recorded_rows": 36528,
+      "analyzed_rows": 36527,
+      "unique_timing_rows": 36532,
+      "analyzed_timing_rows": 36524,
+      "gpu_valid_fraction": 0.694912933961231,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 36527,
+          "median": 1.6427,
+          "p95": 2.4899399999999994,
+          "p99": 3.1547579999999966,
+          "min": 0.7433,
+          "max": 17.5643
+        },
+        "gpu_ms": {
+          "count": 25381,
+          "median": 0.657408,
+          "p95": 0.800768,
+          "p99": 1.0160128000000008,
+          "min": 0.543744,
+          "max": 3.214336
+        },
+        "cpu_frame_ms": {
+          "count": 36524,
+          "median": 1.6432,
+          "p95": 2.4706,
+          "p99": 3.139677,
+          "min": 0.75,
+          "max": 17.5657
+        },
+        "cpu_main_ms": {
+          "count": 36524,
+          "median": 1.63495,
+          "p95": 2.42,
+          "p99": 3.0657,
+          "min": 0.7436,
+          "max": 17.5502
+        },
+        "present_wait_ms": {
+          "count": 36524,
+          "median": 0.0009,
+          "p95": 0.1582,
+          "p99": 0.21087699999999968,
+          "min": 0.0005,
+          "max": 1.7279
+        },
+        "cpu_render_ms": {
+          "count": 36524,
+          "median": 0.3735,
+          "p95": 0.4699,
+          "p99": 0.541230999999999,
+          "min": 0.1224,
+          "max": 1.9538
+        },
+        "draw_calls": {
+          "count": 36527,
+          "median": 482.0,
+          "p95": 491.0,
+          "p99": 494.0,
+          "min": 456.0,
+          "max": 494.0
+        },
+        "batches": {
+          "count": 36527,
+          "median": 247.0,
+          "p95": 257.0,
+          "p99": 261.0,
+          "min": 227.0,
+          "max": 262.0
+        },
+        "triangles": {
+          "count": 36527,
+          "median": 138323.0,
+          "p95": 155362.0,
+          "p99": 155514.0,
+          "min": 101759.0,
+          "max": 155514.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round2_Case0.csv",
+      "round": 2,
+      "condition": 0,
+      "name": "Baseline",
+      "recorded_rows": 20941,
+      "analyzed_rows": 20940,
+      "unique_timing_rows": 20945,
+      "analyzed_timing_rows": 20937,
+      "gpu_valid_fraction": 0.7177723647131872,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 20940,
+          "median": 2.5616,
+          "p95": 5.61771,
+          "p99": 8.952696000000008,
+          "min": 0.8267,
+          "max": 35.4926
+        },
+        "gpu_ms": {
+          "count": 15028,
+          "median": 0.791552,
+          "p95": 0.886784,
+          "p99": 0.927744,
+          "min": 0.722944,
+          "max": 1.248256
+        },
+        "cpu_frame_ms": {
+          "count": 20937,
+          "median": 2.5531,
+          "p95": 5.6103400000000025,
+          "p99": 8.947539999999993,
+          "min": 0.8218,
+          "max": 35.5144
+        },
+        "cpu_main_ms": {
+          "count": 20937,
+          "median": 2.5072,
+          "p95": 5.558600000000001,
+          "p99": 8.919791999999994,
+          "min": 0.8146,
+          "max": 35.4952
+        },
+        "present_wait_ms": {
+          "count": 20937,
+          "median": 0.0012,
+          "p95": 0.22202000000000008,
+          "p99": 0.33642399999999906,
+          "min": 0.0006,
+          "max": 0.9382
+        },
+        "cpu_render_ms": {
+          "count": 20937,
+          "median": 0.4993,
+          "p95": 1.08434,
+          "p99": 1.3226919999999998,
+          "min": 0.2013,
+          "max": 2.0698
+        },
+        "draw_calls": {
+          "count": 20940,
+          "median": 772.0,
+          "p95": 799.0,
+          "p99": 802.0,
+          "min": 739.0,
+          "max": 803.0
+        },
+        "batches": {
+          "count": 20940,
+          "median": 346.0,
+          "p95": 370.0,
+          "p99": 373.0,
+          "min": 324.0,
+          "max": 376.0
+        },
+        "triangles": {
+          "count": 20940,
+          "median": 170296.0,
+          "p95": 230698.0,
+          "p99": 230850.0,
+          "min": 159120.0,
+          "max": 230850.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round2_Case1.csv",
+      "round": 2,
+      "condition": 1,
+      "name": "Pencil only",
+      "recorded_rows": 27433,
+      "analyzed_rows": 27432,
+      "unique_timing_rows": 27437,
+      "analyzed_timing_rows": 27429,
+      "gpu_valid_fraction": 0.7072806154070509,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 27432,
+          "median": 2.37005,
+          "p95": 3.783179999999999,
+          "p99": 4.6477379999999995,
+          "min": 0.8222,
+          "max": 7.1637
+        },
+        "gpu_ms": {
+          "count": 19400,
+          "median": 0.782336,
+          "p95": 0.899072,
+          "p99": 0.958464,
+          "min": 0.679936,
+          "max": 1.318912
+        },
+        "cpu_frame_ms": {
+          "count": 27429,
+          "median": 2.3627,
+          "p95": 3.7708399999999993,
+          "p99": 4.613536000000002,
+          "min": 0.8306,
+          "max": 7.1132
+        },
+        "cpu_main_ms": {
+          "count": 27429,
+          "median": 2.2608,
+          "p95": 3.71032,
+          "p99": 4.563236000000002,
+          "min": 0.8244,
+          "max": 7.0916
+        },
+        "present_wait_ms": {
+          "count": 27429,
+          "median": 0.001,
+          "p95": 0.2253,
+          "p99": 0.2914720000000001,
+          "min": 0.0006,
+          "max": 0.9123
+        },
+        "cpu_render_ms": {
+          "count": 27429,
+          "median": 0.4448,
+          "p95": 0.8767599999999999,
+          "p99": 1.191772,
+          "min": 0.2124,
+          "max": 1.9689
+        },
+        "draw_calls": {
+          "count": 27432,
+          "median": 778.0,
+          "p95": 799.0,
+          "p99": 803.0,
+          "min": 739.0,
+          "max": 803.0
+        },
+        "batches": {
+          "count": 27432,
+          "median": 355.0,
+          "p95": 370.0,
+          "p99": 374.0,
+          "min": 324.0,
+          "max": 376.0
+        },
+        "triangles": {
+          "count": 27432,
+          "median": 212527.0,
+          "p95": 230698.0,
+          "p99": 230850.0,
+          "min": 159120.0,
+          "max": 230850.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round2_Case2.csv",
+      "round": 2,
+      "condition": 2,
+      "name": "Skip SSAO only",
+      "recorded_rows": 25248,
+      "analyzed_rows": 25247,
+      "unique_timing_rows": 25252,
+      "analyzed_timing_rows": 25244,
+      "gpu_valid_fraction": 0.6997306290603708,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 25247,
+          "median": 2.1034,
+          "p95": 5.4536399999999965,
+          "p99": 9.97427800000001,
+          "min": 0.7532,
+          "max": 34.2112
+        },
+        "gpu_ms": {
+          "count": 17664,
+          "median": 0.685056,
+          "p95": 0.976896,
+          "p99": 3.136512,
+          "min": 0.586752,
+          "max": 5.405696
+        },
+        "cpu_frame_ms": {
+          "count": 25244,
+          "median": 2.09715,
+          "p95": 5.433329999999998,
+          "p99": 9.970115999999994,
+          "min": 0.7632,
+          "max": 34.1721
+        },
+        "cpu_main_ms": {
+          "count": 25244,
+          "median": 2.0382499999999997,
+          "p95": 5.379649999999995,
+          "p99": 9.917938,
+          "min": 0.7555,
+          "max": 34.1646
+        },
+        "present_wait_ms": {
+          "count": 25244,
+          "median": 0.001,
+          "p95": 0.1687,
+          "p99": 0.24275699999999997,
+          "min": 0.0005,
+          "max": 2.6402
+        },
+        "cpu_render_ms": {
+          "count": 25244,
+          "median": 0.41,
+          "p95": 0.8421849999999999,
+          "p99": 1.0895399999999995,
+          "min": 0.1958,
+          "max": 1.7667
+        },
+        "draw_calls": {
+          "count": 25247,
+          "median": 482.0,
+          "p95": 491.0,
+          "p99": 494.0,
+          "min": 456.0,
+          "max": 494.0
+        },
+        "batches": {
+          "count": 25247,
+          "median": 244.0,
+          "p95": 257.0,
+          "p99": 261.0,
+          "min": 227.0,
+          "max": 262.0
+        },
+        "triangles": {
+          "count": 25247,
+          "median": 134437.0,
+          "p95": 155362.0,
+          "p99": 155514.0,
+          "min": 101759.0,
+          "max": 155514.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round2_Case3.csv",
+      "round": 2,
+      "condition": 3,
+      "name": "Combined",
+      "recorded_rows": 33736,
+      "analyzed_rows": 33735,
+      "unique_timing_rows": 33740,
+      "analyzed_timing_rows": 33732,
+      "gpu_valid_fraction": 0.7027155223526622,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 33735,
+          "median": 1.705,
+          "p95": 2.93446,
+          "p99": 5.773321999999956,
+          "min": 0.7314,
+          "max": 25.5748
+        },
+        "gpu_ms": {
+          "count": 23704,
+          "median": 0.66048,
+          "p95": 0.8210943999999984,
+          "p99": 1.048576,
+          "min": 0.54272,
+          "max": 5.152768
+        },
+        "cpu_frame_ms": {
+          "count": 33732,
+          "median": 1.7067,
+          "p95": 2.9243699999999984,
+          "p99": 5.75273700000004,
+          "min": 0.7395,
+          "max": 25.5897
+        },
+        "cpu_main_ms": {
+          "count": 33732,
+          "median": 1.69795,
+          "p95": 2.874979999999999,
+          "p99": 5.7310020000000135,
+          "min": 0.7319,
+          "max": 25.5814
+        },
+        "present_wait_ms": {
+          "count": 33732,
+          "median": 0.0009,
+          "p95": 0.1628,
+          "p99": 0.219,
+          "min": 0.0005,
+          "max": 0.5172
+        },
+        "cpu_render_ms": {
+          "count": 33732,
+          "median": 0.3819,
+          "p95": 0.5151899999999994,
+          "p99": 0.7934280000000028,
+          "min": 0.1241,
+          "max": 1.7042
+        },
+        "draw_calls": {
+          "count": 33735,
+          "median": 481.0,
+          "p95": 491.0,
+          "p99": 493.0,
+          "min": 456.0,
+          "max": 494.0
+        },
+        "batches": {
+          "count": 33735,
+          "median": 243.0,
+          "p95": 257.0,
+          "p99": 259.0,
+          "min": 227.0,
+          "max": 262.0
+        },
+        "triangles": {
+          "count": 33735,
+          "median": 133981.0,
+          "p95": 155362.0,
+          "p99": 155514.0,
+          "min": 101759.0,
+          "max": 155514.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round3_Case0.csv",
+      "round": 3,
+      "condition": 0,
+      "name": "Baseline",
+      "recorded_rows": 19653,
+      "analyzed_rows": 19652,
+      "unique_timing_rows": 19657,
+      "analyzed_timing_rows": 19649,
+      "gpu_valid_fraction": 0.7138276757086874,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 19652,
+          "median": 2.66135,
+          "p95": 6.6628,
+          "p99": 9.745880000000003,
+          "min": 0.7874,
+          "max": 21.5422
+        },
+        "gpu_ms": {
+          "count": 14026,
+          "median": 0.786432,
+          "p95": 0.857088,
+          "p99": 0.904192,
+          "min": 0.722944,
+          "max": 1.174528
+        },
+        "cpu_frame_ms": {
+          "count": 19649,
+          "median": 2.6491,
+          "p95": 6.65285999999999,
+          "p99": 9.737228000000004,
+          "min": 0.7961,
+          "max": 21.7209
+        },
+        "cpu_main_ms": {
+          "count": 19649,
+          "median": 2.6058,
+          "p95": 6.592679999999985,
+          "p99": 9.680604000000002,
+          "min": 0.7879,
+          "max": 21.7071
+        },
+        "present_wait_ms": {
+          "count": 19649,
+          "median": 0.0013,
+          "p95": 0.22895999999999986,
+          "p99": 0.3488560000000001,
+          "min": 0.0006,
+          "max": 0.8425
+        },
+        "cpu_render_ms": {
+          "count": 19649,
+          "median": 0.5198,
+          "p95": 1.1038,
+          "p99": 1.328388000000002,
+          "min": 0.222,
+          "max": 2.0653
+        },
+        "draw_calls": {
+          "count": 19652,
+          "median": 778.0,
+          "p95": 799.0,
+          "p99": 802.0,
+          "min": 739.0,
+          "max": 803.0
+        },
+        "batches": {
+          "count": 19652,
+          "median": 355.0,
+          "p95": 370.0,
+          "p99": 373.0,
+          "min": 324.0,
+          "max": 376.0
+        },
+        "triangles": {
+          "count": 19652,
+          "median": 212579.0,
+          "p95": 230698.0,
+          "p99": 230850.0,
+          "min": 159120.0,
+          "max": 230850.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round3_Case1.csv",
+      "round": 3,
+      "condition": 1,
+      "name": "Pencil only",
+      "recorded_rows": 20589,
+      "analyzed_rows": 20588,
+      "unique_timing_rows": 20593,
+      "analyzed_timing_rows": 20585,
+      "gpu_valid_fraction": 0.7215448141850862,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 20588,
+          "median": 2.55295,
+          "p95": 6.343614999999998,
+          "p99": 9.996565000000011,
+          "min": 0.8089,
+          "max": 18.8963
+        },
+        "gpu_ms": {
+          "count": 14853,
+          "median": 0.738304,
+          "p95": 0.80896,
+          "p99": 0.851968,
+          "min": 0.679936,
+          "max": 0.935936
+        },
+        "cpu_frame_ms": {
+          "count": 20585,
+          "median": 2.54,
+          "p95": 6.335899999999996,
+          "p99": 9.973171999999998,
+          "min": 0.8197,
+          "max": 18.9348
+        },
+        "cpu_main_ms": {
+          "count": 20585,
+          "median": 2.4815,
+          "p95": 6.291739999999997,
+          "p99": 9.921111999999999,
+          "min": 0.8137,
+          "max": 18.9187
+        },
+        "present_wait_ms": {
+          "count": 20585,
+          "median": 0.0012,
+          "p95": 0.2301799999999999,
+          "p99": 0.34117999999999993,
+          "min": 0.0005,
+          "max": 1.5582
+        },
+        "cpu_render_ms": {
+          "count": 20585,
+          "median": 0.5019,
+          "p95": 1.0453,
+          "p99": 1.291812,
+          "min": 0.2213,
+          "max": 2.054
+        },
+        "draw_calls": {
+          "count": 20588,
+          "median": 778.0,
+          "p95": 799.0,
+          "p99": 803.0,
+          "min": 739.0,
+          "max": 803.0
+        },
+        "batches": {
+          "count": 20588,
+          "median": 356.0,
+          "p95": 370.0,
+          "p99": 374.0,
+          "min": 324.0,
+          "max": 376.0
+        },
+        "triangles": {
+          "count": 20588,
+          "median": 212631.0,
+          "p95": 230698.0,
+          "p99": 230850.0,
+          "min": 159120.0,
+          "max": 230850.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round3_Case2.csv",
+      "round": 3,
+      "condition": 2,
+      "name": "Skip SSAO only",
+      "recorded_rows": 22681,
+      "analyzed_rows": 22680,
+      "unique_timing_rows": 22685,
+      "analyzed_timing_rows": 22677,
+      "gpu_valid_fraction": 0.7007981655421793,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 22680,
+          "median": 2.3367,
+          "p95": 5.768189999999998,
+          "p99": 9.304678,
+          "min": 0.7419,
+          "max": 16.3463
+        },
+        "gpu_ms": {
+          "count": 15892,
+          "median": 0.673792,
+          "p95": 0.770048,
+          "p99": 0.821248,
+          "min": 0.586752,
+          "max": 0.945152
+        },
+        "cpu_frame_ms": {
+          "count": 22677,
+          "median": 2.3269,
+          "p95": 5.7525400000000015,
+          "p99": 9.27291600000001,
+          "min": 0.7469,
+          "max": 16.2372
+        },
+        "cpu_main_ms": {
+          "count": 22677,
+          "median": 2.2707,
+          "p95": 5.71792,
+          "p99": 9.229344000000065,
+          "min": 0.7404,
+          "max": 16.2043
+        },
+        "present_wait_ms": {
+          "count": 22677,
+          "median": 0.0011,
+          "p95": 0.1700200000000001,
+          "p99": 0.24569600000000064,
+          "min": 0.0005,
+          "max": 0.7183
+        },
+        "cpu_render_ms": {
+          "count": 22677,
+          "median": 0.4126,
+          "p95": 0.91102,
+          "p99": 1.1298480000000002,
+          "min": 0.1825,
+          "max": 2.5783
+        },
+        "draw_calls": {
+          "count": 22680,
+          "median": 481.0,
+          "p95": 491.0,
+          "p99": 493.0,
+          "min": 456.0,
+          "max": 494.0
+        },
+        "batches": {
+          "count": 22680,
+          "median": 247.0,
+          "p95": 257.0,
+          "p99": 261.0,
+          "min": 227.0,
+          "max": 262.0
+        },
+        "triangles": {
+          "count": 22680,
+          "median": 135983.0,
+          "p95": 155362.0,
+          "p99": 155514.0,
+          "min": 101759.0,
+          "max": 155514.0
+        },
+        "gc_bytes": null
+      }
+    },
+    {
+      "file": "Round3_Case3.csv",
+      "round": 3,
+      "condition": 3,
+      "name": "Combined",
+      "recorded_rows": 22198,
+      "analyzed_rows": 22197,
+      "unique_timing_rows": 22202,
+      "analyzed_timing_rows": 22194,
+      "gpu_valid_fraction": 0.6962692619626926,
+      "focused_fraction": 1.0,
+      "metrics": {
+        "frame_ms": {
+          "count": 22197,
+          "median": 2.3294,
+          "p95": 6.081520000000004,
+          "p99": 9.75125200000001,
+          "min": 0.7404,
+          "max": 17.235
+        },
+        "gpu_ms": {
+          "count": 15453,
+          "median": 0.627712,
+          "p95": 0.702464,
+          "p99": 0.745472,
+          "min": 0.541696,
+          "max": 0.914432
+        },
+        "cpu_frame_ms": {
+          "count": 22194,
+          "median": 2.31665,
+          "p95": 6.0459,
+          "p99": 9.703823999999992,
+          "min": 0.7467,
+          "max": 17.2873
+        },
+        "cpu_main_ms": {
+          "count": 22194,
+          "median": 2.2637,
+          "p95": 6.019414999999999,
+          "p99": 9.658125999999992,
+          "min": 0.7402,
+          "max": 17.2671
+        },
+        "present_wait_ms": {
+          "count": 22194,
+          "median": 0.0012,
+          "p95": 0.169,
+          "p99": 0.2512,
+          "min": 0.0006,
+          "max": 0.9184
+        },
+        "cpu_render_ms": {
+          "count": 22194,
+          "median": 0.421,
+          "p95": 0.9292349999999999,
+          "p99": 1.1514349999999998,
+          "min": 0.1562,
+          "max": 2.1193
+        },
+        "draw_calls": {
+          "count": 22197,
+          "median": 482.0,
+          "p95": 491.0,
+          "p99": 494.0,
+          "min": 456.0,
+          "max": 494.0
+        },
+        "batches": {
+          "count": 22197,
+          "median": 247.0,
+          "p95": 257.0,
+          "p99": 261.0,
+          "min": 227.0,
+          "max": 262.0
+        },
+        "triangles": {
+          "count": 22197,
+          "median": 138507.0,
+          "p95": 155362.0,
+          "p99": 155514.0,
+          "min": 101759.0,
+          "max": 155514.0
+        },
+        "gc_bytes": null
+      }
+    }
+  ],
+  "summary": [
+    {
+      "condition": 0,
+      "name": "Baseline",
+      "metrics": {
+        "frame_ms": {
+          "median_of_run_medians": 2.5616,
+          "run_medians": [
+            2.37785,
+            2.5616,
+            2.66135
+          ],
+          "run_median_min": 2.37785,
+          "run_median_max": 2.66135,
+          "median_of_run_p95": 6.6628,
+          "median_of_run_p99": 9.745880000000003
+        },
+        "gpu_ms": {
+          "median_of_run_medians": 0.791552,
+          "run_medians": [
+            0.80896,
+            0.791552,
+            0.786432
+          ],
+          "run_median_min": 0.786432,
+          "run_median_max": 0.80896,
+          "median_of_run_p95": 0.886784,
+          "median_of_run_p99": 0.927744
+        },
+        "cpu_frame_ms": {
+          "median_of_run_medians": 2.5531,
+          "run_medians": [
+            2.3742,
+            2.5531,
+            2.6491
+          ],
+          "run_median_min": 2.3742,
+          "run_median_max": 2.6491,
+          "median_of_run_p95": 6.65285999999999,
+          "median_of_run_p99": 9.737228000000004
+        },
+        "cpu_main_ms": {
+          "median_of_run_medians": 2.5072,
+          "run_medians": [
+            2.299,
+            2.5072,
+            2.6058
+          ],
+          "run_median_min": 2.299,
+          "run_median_max": 2.6058,
+          "median_of_run_p95": 6.592679999999985,
+          "median_of_run_p99": 9.680604000000002
+        },
+        "present_wait_ms": {
+          "median_of_run_medians": 0.0012,
+          "run_medians": [
+            0.0012,
+            0.0012,
+            0.0013
+          ],
+          "run_median_min": 0.0012,
+          "run_median_max": 0.0013,
+          "median_of_run_p95": 0.22202000000000008,
+          "median_of_run_p99": 0.33642399999999906
+        },
+        "cpu_render_ms": {
+          "median_of_run_medians": 0.5113,
+          "run_medians": [
+            0.5113,
+            0.4993,
+            0.5198
+          ],
+          "run_median_min": 0.4993,
+          "run_median_max": 0.5198,
+          "median_of_run_p95": 1.1038,
+          "median_of_run_p99": 1.328388000000002
+        },
+        "draw_calls": {
+          "median_of_run_medians": 778.0,
+          "run_medians": [
+            778.0,
+            772.0,
+            778.0
+          ],
+          "run_median_min": 772.0,
+          "run_median_max": 778.0,
+          "median_of_run_p95": 799.0,
+          "median_of_run_p99": 802.0
+        },
+        "batches": {
+          "median_of_run_medians": 355.0,
+          "run_medians": [
+            355.0,
+            346.0,
+            355.0
+          ],
+          "run_median_min": 346.0,
+          "run_median_max": 355.0,
+          "median_of_run_p95": 370.0,
+          "median_of_run_p99": 373.0
+        },
+        "triangles": {
+          "median_of_run_medians": 212579.0,
+          "run_medians": [
+            212631.0,
+            170296.0,
+            212579.0
+          ],
+          "run_median_min": 170296.0,
+          "run_median_max": 212631.0,
+          "median_of_run_p95": 230698.0,
+          "median_of_run_p99": 230850.0
+        }
+      },
+      "paired_reduction_percent": {
+        "frame_ms": {
+          "median": 0.0,
+          "by_round": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gpu_ms": {
+          "median": 0.0,
+          "by_round": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "cpu_frame_ms": {
+          "median": 0.0,
+          "by_round": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "condition": 1,
+      "name": "Pencil only",
+      "metrics": {
+        "frame_ms": {
+          "median_of_run_medians": 2.37005,
+          "run_medians": [
+            1.7513,
+            2.37005,
+            2.55295
+          ],
+          "run_median_min": 1.7513,
+          "run_median_max": 2.55295,
+          "median_of_run_p95": 3.783179999999999,
+          "median_of_run_p99": 4.6477379999999995
+        },
+        "gpu_ms": {
+          "median_of_run_medians": 0.782336,
+          "run_medians": [
+            0.786432,
+            0.782336,
+            0.738304
+          ],
+          "run_median_min": 0.738304,
+          "run_median_max": 0.786432,
+          "median_of_run_p95": 0.899072,
+          "median_of_run_p99": 0.958464
+        },
+        "cpu_frame_ms": {
+          "median_of_run_medians": 2.3627,
+          "run_medians": [
+            1.7514500000000002,
+            2.3627,
+            2.54
+          ],
+          "run_median_min": 1.7514500000000002,
+          "run_median_max": 2.54,
+          "median_of_run_p95": 3.7708399999999993,
+          "median_of_run_p99": 4.613536000000002
+        },
+        "cpu_main_ms": {
+          "median_of_run_medians": 2.2608,
+          "run_medians": [
+            1.7437,
+            2.2608,
+            2.4815
+          ],
+          "run_median_min": 1.7437,
+          "run_median_max": 2.4815,
+          "median_of_run_p95": 3.71032,
+          "median_of_run_p99": 4.563236000000002
+        },
+        "present_wait_ms": {
+          "median_of_run_medians": 0.001,
+          "run_medians": [
+            0.0009,
+            0.001,
+            0.0012
+          ],
+          "run_median_min": 0.0009,
+          "run_median_max": 0.0012,
+          "median_of_run_p95": 0.2253,
+          "median_of_run_p99": 0.2914720000000001
+        },
+        "cpu_render_ms": {
+          "median_of_run_medians": 0.4448,
+          "run_medians": [
+            0.43745,
+            0.4448,
+            0.5019
+          ],
+          "run_median_min": 0.43745,
+          "run_median_max": 0.5019,
+          "median_of_run_p95": 0.8767599999999999,
+          "median_of_run_p99": 1.191772
+        },
+        "draw_calls": {
+          "median_of_run_medians": 778.0,
+          "run_medians": [
+            777.0,
+            778.0,
+            778.0
+          ],
+          "run_median_min": 777.0,
+          "run_median_max": 778.0,
+          "median_of_run_p95": 799.0,
+          "median_of_run_p99": 803.0
+        },
+        "batches": {
+          "median_of_run_medians": 355.0,
+          "run_medians": [
+            354.0,
+            355.0,
+            356.0
+          ],
+          "run_median_min": 354.0,
+          "run_median_max": 356.0,
+          "median_of_run_p95": 370.0,
+          "median_of_run_p99": 374.0
+        },
+        "triangles": {
+          "median_of_run_medians": 212527.0,
+          "run_medians": [
+            212223.0,
+            212527.0,
+            212631.0
+          ],
+          "run_median_min": 212223.0,
+          "run_median_max": 212631.0,
+          "median_of_run_p95": 230698.0,
+          "median_of_run_p99": 230850.0
+        }
+      },
+      "paired_reduction_percent": {
+        "frame_ms": {
+          "median": 7.477748282323543,
+          "by_round": [
+            26.34943331160502,
+            7.477748282323543,
+            4.073120784564227
+          ]
+        },
+        "gpu_ms": {
+          "median": 2.7848101265822773,
+          "by_round": [
+            2.7848101265822773,
+            1.164294954721863,
+            6.119791666666674
+          ]
+        },
+        "cpu_frame_ms": {
+          "median": 7.457600564020224,
+          "by_round": [
+            26.229887962260968,
+            7.457600564020224,
+            4.118379827111085
+          ]
+        }
+      }
+    },
+    {
+      "condition": 2,
+      "name": "Skip SSAO only",
+      "metrics": {
+        "frame_ms": {
+          "median_of_run_medians": 2.1034,
+          "run_medians": [
+            1.7411,
+            2.1034,
+            2.3367
+          ],
+          "run_median_min": 1.7411,
+          "run_median_max": 2.3367,
+          "median_of_run_p95": 5.4536399999999965,
+          "median_of_run_p99": 9.304678
+        },
+        "gpu_ms": {
+          "median_of_run_medians": 0.685056,
+          "run_medians": [
+            0.708608,
+            0.685056,
+            0.673792
+          ],
+          "run_median_min": 0.673792,
+          "run_median_max": 0.708608,
+          "median_of_run_p95": 0.8992255999999977,
+          "median_of_run_p99": 1.186437120000001
+        },
+        "cpu_frame_ms": {
+          "median_of_run_medians": 2.09715,
+          "run_medians": [
+            1.7429999999999999,
+            2.09715,
+            2.3269
+          ],
+          "run_median_min": 1.7429999999999999,
+          "run_median_max": 2.3269,
+          "median_of_run_p95": 5.433329999999998,
+          "median_of_run_p99": 9.27291600000001
+        },
+        "cpu_main_ms": {
+          "median_of_run_medians": 2.0382499999999997,
+          "run_medians": [
+            1.73435,
+            2.0382499999999997,
+            2.2707
+          ],
+          "run_median_min": 1.73435,
+          "run_median_max": 2.2707,
+          "median_of_run_p95": 5.379649999999995,
+          "median_of_run_p99": 9.229344000000065
+        },
+        "present_wait_ms": {
+          "median_of_run_medians": 0.001,
+          "run_medians": [
+            0.0009,
+            0.001,
+            0.0011
+          ],
+          "run_median_min": 0.0009,
+          "run_median_max": 0.0011,
+          "median_of_run_p95": 0.1687,
+          "median_of_run_p99": 0.24275699999999997
+        },
+        "cpu_render_ms": {
+          "median_of_run_medians": 0.41,
+          "run_medians": [
+            0.3838,
+            0.41,
+            0.4126
+          ],
+          "run_median_min": 0.3838,
+          "run_median_max": 0.4126,
+          "median_of_run_p95": 0.8421849999999999,
+          "median_of_run_p99": 1.0895399999999995
+        },
+        "draw_calls": {
+          "median_of_run_medians": 481.0,
+          "run_medians": [
+            481.0,
+            482.0,
+            481.0
+          ],
+          "run_median_min": 481.0,
+          "run_median_max": 482.0,
+          "median_of_run_p95": 491.0,
+          "median_of_run_p99": 494.0
+        },
+        "batches": {
+          "median_of_run_medians": 245.0,
+          "run_medians": [
+            245.0,
+            244.0,
+            247.0
+          ],
+          "run_median_min": 244.0,
+          "run_median_max": 247.0,
+          "median_of_run_p95": 257.0,
+          "median_of_run_p99": 261.0
+        },
+        "triangles": {
+          "median_of_run_medians": 134437.0,
+          "run_medians": [
+            134325.0,
+            134437.0,
+            135983.0
+          ],
+          "run_median_min": 134325.0,
+          "run_median_max": 135983.0,
+          "median_of_run_p95": 155362.0,
+          "median_of_run_p99": 155514.0
+        }
+      },
+      "paired_reduction_percent": {
+        "frame_ms": {
+          "median": 17.887257963772633,
+          "by_round": [
+            26.778392245095358,
+            17.887257963772633,
+            12.198696150449964
+          ]
+        },
+        "gpu_ms": {
+          "median": 13.454075032341532,
+          "by_round": [
+            12.40506329113924,
+            13.454075032341532,
+            14.322916666666677
+          ]
+        },
+        "cpu_frame_ms": {
+          "median": 17.858681602757436,
+          "by_round": [
+            26.585797321202943,
+            17.858681602757436,
+            12.162621267600302
+          ]
+        }
+      }
+    },
+    {
+      "condition": 3,
+      "name": "Combined",
+      "metrics": {
+        "frame_ms": {
+          "median_of_run_medians": 1.705,
+          "run_medians": [
+            1.6427,
+            1.705,
+            2.3294
+          ],
+          "run_median_min": 1.6427,
+          "run_median_max": 2.3294,
+          "median_of_run_p95": 2.93446,
+          "median_of_run_p99": 5.773321999999956
+        },
+        "gpu_ms": {
+          "median_of_run_medians": 0.657408,
+          "run_medians": [
+            0.657408,
+            0.66048,
+            0.627712
+          ],
+          "run_median_min": 0.627712,
+          "run_median_max": 0.66048,
+          "median_of_run_p95": 0.800768,
+          "median_of_run_p99": 1.0160128000000008
+        },
+        "cpu_frame_ms": {
+          "median_of_run_medians": 1.7067,
+          "run_medians": [
+            1.6432,
+            1.7067,
+            2.31665
+          ],
+          "run_median_min": 1.6432,
+          "run_median_max": 2.31665,
+          "median_of_run_p95": 2.9243699999999984,
+          "median_of_run_p99": 5.75273700000004
+        },
+        "cpu_main_ms": {
+          "median_of_run_medians": 1.69795,
+          "run_medians": [
+            1.63495,
+            1.69795,
+            2.2637
+          ],
+          "run_median_min": 1.63495,
+          "run_median_max": 2.2637,
+          "median_of_run_p95": 2.874979999999999,
+          "median_of_run_p99": 5.7310020000000135
+        },
+        "present_wait_ms": {
+          "median_of_run_medians": 0.0009,
+          "run_medians": [
+            0.0009,
+            0.0009,
+            0.0012
+          ],
+          "run_median_min": 0.0009,
+          "run_median_max": 0.0012,
+          "median_of_run_p95": 0.1628,
+          "median_of_run_p99": 0.219
+        },
+        "cpu_render_ms": {
+          "median_of_run_medians": 0.3819,
+          "run_medians": [
+            0.3735,
+            0.3819,
+            0.421
+          ],
+          "run_median_min": 0.3735,
+          "run_median_max": 0.421,
+          "median_of_run_p95": 0.5151899999999994,
+          "median_of_run_p99": 0.7934280000000028
+        },
+        "draw_calls": {
+          "median_of_run_medians": 482.0,
+          "run_medians": [
+            482.0,
+            481.0,
+            482.0
+          ],
+          "run_median_min": 481.0,
+          "run_median_max": 482.0,
+          "median_of_run_p95": 491.0,
+          "median_of_run_p99": 494.0
+        },
+        "batches": {
+          "median_of_run_medians": 247.0,
+          "run_medians": [
+            247.0,
+            243.0,
+            247.0
+          ],
+          "run_median_min": 243.0,
+          "run_median_max": 247.0,
+          "median_of_run_p95": 257.0,
+          "median_of_run_p99": 261.0
+        },
+        "triangles": {
+          "median_of_run_medians": 138323.0,
+          "run_medians": [
+            138323.0,
+            133981.0,
+            138507.0
+          ],
+          "run_median_min": 133981.0,
+          "run_median_max": 138507.0,
+          "median_of_run_p95": 155362.0,
+          "median_of_run_p99": 155514.0
+        }
+      },
+      "paired_reduction_percent": {
+        "frame_ms": {
+          "median": 30.916584309355088,
+          "by_round": [
+            30.916584309355088,
+            33.44003747657713,
+            12.472993029853269
+          ]
+        },
+        "gpu_ms": {
+          "median": 18.734177215189877,
+          "by_round": [
+            18.734177215189877,
+            16.558861578266505,
+            20.182291666666664
+          ]
+        },
+        "cpu_frame_ms": {
+          "median": 30.789318507286666,
+          "by_round": [
+            30.789318507286666,
+            33.15185460812346,
+            12.54954512853421
+          ]
+        }
+      }
+    }
+  ],
+  "visual_comparisons": [
+    {
+      "pose": 0,
+      "condition": 1,
+      "mae_byte": 0.0,
+      "rms_byte": 0.0,
+      "max_channel_delta": 0,
+      "changed_pixels": 0,
+      "pixels_delta_gt1": 0,
+      "pixels": 2073600
+    },
+    {
+      "pose": 0,
+      "condition": 2,
+      "mae_byte": 0.0,
+      "rms_byte": 0.0,
+      "max_channel_delta": 0,
+      "changed_pixels": 0,
+      "pixels_delta_gt1": 0,
+      "pixels": 2073600
+    },
+    {
+      "pose": 0,
+      "condition": 3,
+      "mae_byte": 0.0,
+      "rms_byte": 0.0,
+      "max_channel_delta": 0,
+      "changed_pixels": 0,
+      "pixels_delta_gt1": 0,
+      "pixels": 2073600
+    },
+    {
+      "pose": 1,
+      "condition": 1,
+      "mae_byte": 6.430041152263375e-07,
+      "rms_byte": 0.0008018753738744803,
+      "max_channel_delta": 1,
+      "changed_pixels": 4,
+      "pixels_delta_gt1": 0,
+      "pixels": 2073600
+    },
+    {
+      "pose": 1,
+      "condition": 2,
+      "mae_byte": 0.0,
+      "rms_byte": 0.0,
+      "max_channel_delta": 0,
+      "changed_pixels": 0,
+      "pixels_delta_gt1": 0,
+      "pixels": 2073600
+    },
+    {
+      "pose": 1,
+      "condition": 3,
+      "mae_byte": 6.430041152263375e-07,
+      "rms_byte": 0.0008018753738744803,
+      "max_channel_delta": 1,
+      "changed_pixels": 4,
+      "pixels_delta_gt1": 0,
+      "pixels": 2073600
+    },
+    {
+      "pose": 2,
+      "condition": 1,
+      "mae_byte": 1.6075102880658437e-07,
+      "rms_byte": 0.00040093768693724014,
+      "max_channel_delta": 1,
+      "changed_pixels": 1,
+      "pixels_delta_gt1": 0,
+      "pixels": 2073600
+    },
+    {
+      "pose": 2,
+      "condition": 2,
+      "mae_byte": 0.0,
+      "rms_byte": 0.0,
+      "max_channel_delta": 0,
+      "changed_pixels": 0,
+      "pixels_delta_gt1": 0,
+      "pixels": 2073600
+    },
+    {
+      "pose": 2,
+      "condition": 3,
+      "mae_byte": 1.6075102880658437e-07,
+      "rms_byte": 0.00040093768693724014,
+      "max_channel_delta": 1,
+      "changed_pixels": 1,
+      "pixels_delta_gt1": 0,
+      "pixels": 2073600
+    }
+  ]
+}
