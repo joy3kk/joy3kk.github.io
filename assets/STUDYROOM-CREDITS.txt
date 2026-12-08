@@ -1,0 +1,36 @@
+Traditional Chinese Study Room
+Team 3D modeling course project, September-November 2025.
+Tools: Autodesk Maya, Arnold, Photoshop and XGen.
+
+Personal asset studies by Lin Zhuona:
+Room Divider, Grand Master Chair, Bookshelf, Porcelain Vases, Bed, Bird,
+Roof Beams and Pillars, and Lion Toy Body with Fur.
+
+The personal development report supplies 27 unchanged embedded images:
+six finished material renders and 21 modeling, UV and material process images.
+Source: Development process+conclusion.docx, Final Project.
+The lion toy team report supplies eight unchanged embedded images from
+Part 1 - Lin Zhuona: one finished body render, six process images and
+one early shading trial.
+Source: Assignment 3 report, pages 13-20.
+Two complete lion toy renders from the team report (pages 46-47) present
+the team outcome. The lion head, clothing and ornaments were made by
+teammates. Personal contribution: body, paws, tail and XGen body fur.
+An isolated body render and an early shading trial (page 16) document
+Lin Zhuona's XGen exploration. The XGen study covers groom distribution,
+density, noise, fur shading and iterative test renders.
+
+Six additional clay renders show two viewpoints each of the divider,
+Grand Master Chair and bookshelf, from the original Assignment 1 submission.
+Furniture controls select Finished, Clay 01 or Clay 02; the lightbox shows
+the selected source image. Original image dimensions are preserved.
+
+Environment image: original team scene from the existing project portfolio.
+Personal contribution includes the listed assets, scene arrangement,
+lighting and final rendering. Other scene objects were made by teammates.
+The bed render includes environment context; the architectural image shows
+personal beams and pillars within an assembly viewport.
+Textures include existing resources and AI-generated materials.
+Reference photographs and texture patterns within process images are
+source references, not claims of original illustration or photography.
+Refraction on the website is a presentation effect.
