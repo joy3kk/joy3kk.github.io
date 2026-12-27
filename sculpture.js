@@ -4,21 +4,30 @@ import {createSculptureBody} from './sculpture-body.js?v=20261026-clear';
 import {chooseFrameStride,createFrameCadence} from './ribbon-input.js?v=20261026-clear';
 import {createPageBackdrop} from './page-backdrop.js?v=20261027-ready';
 
-export function makeRibbonGeometry(segments = 240, sides = 32) {
+/**
+ * Build one continuous twisted surface from a parametric centerline.
+ * The loop follows the same idea as a DirectX/HLSL vertex shader: each
+ * vertex is evaluated from (u, v), then the section is rotated around the
+ * centerline to create the sculpture's single twist.
+ */
+export function makeRibbonGeometry(segments = 256, sides = 28) {
   const curve = new THREE.Curve();
   curve.getPoint = (u, target = new THREE.Vector3()) => {
-    const t = u * Math.PI * 2, r = 1.03 + .40 * Math.cos(3 * t + .35);
-    return target.set(r * Math.cos(2 * t), 1.06 * r * Math.sin(2 * t), .78 * Math.sin(3 * t));
+    const t = u * Math.PI * 2;
+    const x = 1.30 * Math.cos(t) + .20 * Math.cos(2 * t + .28);
+    const y = .98 * Math.sin(t);
+    const z = .46 * Math.sin(2 * t);
+    return target.set(x, y, z);
   };
   const frames = curve.computeFrenetFrames(segments, true), positions = [], uvs = [], indices = [];
   const n = new THREE.Vector3(), b = new THREE.Vector3(), p = new THREE.Vector3();
   for (let i = 0; i <= segments; i++) {
     const u = i / segments, t = u * Math.PI * 2;
     curve.getPointAt(u, p);
-    const twist = t + .55 * Math.sin(3 * t);
+    const twist = .72 * t + .12 * Math.sin(2 * t);
     n.copy(frames.normals[i]).multiplyScalar(Math.cos(twist)).addScaledVector(frames.binormals[i], Math.sin(twist));
     b.copy(frames.binormals[i]).multiplyScalar(Math.cos(twist)).addScaledVector(frames.normals[i], -Math.sin(twist));
-    const width = .28 + .04 * Math.sin(3 * t + .5), depth = .12 + .015 * Math.cos(2 * t);
+    const width = .30 + .025 * Math.cos(t), depth = .14 + .012 * Math.sin(2 * t);
     for (let j = 0; j <= sides; j++) {
       const v = j / sides, phi = v * Math.PI * 2;
       if (i === segments) positions.push(positions[j * 3], positions[j * 3 + 1], positions[j * 3 + 2]);
@@ -174,12 +183,10 @@ export function createSculpture(host, reduced) {
   scene.environment = env.texture; pmrem.dispose(); room.traverse(object => { object.geometry?.dispose(); object.material?.dispose(); });
   const group = new THREE.Group(); scene.add(group);
   const pearl=new THREE.MeshStandardMaterial({color:0xcac2d7,metalness:.9,roughness:.2,envMapIntensity:1.25,side:THREE.FrontSide});
+  // One continuous mesh keeps the form legible as a single coded sculpture.
   const ribbon = new THREE.Mesh(makeRibbonGeometry(), pearl); ribbon.rotation.set(.35, -.3, -.28); group.add(ribbon);
-  const accent = new THREE.MeshStandardMaterial({color:0xeb9670,metalness:.3,roughness:.18});
-  const droplet = new THREE.Mesh(new THREE.SphereGeometry(.23, 32, 24), accent);
-  droplet.scale.set(.8, 1.4, .9); droplet.rotation.z = -.45; droplet.position.set(1.45, 1, .8); group.add(droplet);
-  const seed = new THREE.Mesh(new THREE.SphereGeometry(.105,32,24),new THREE.MeshStandardMaterial({color:0x76748e,metalness:1,roughness:.16}));
-  seed.position.set(-1.5, -.85, .8); group.add(seed);
+  host.dataset.shape='single twisted sculpture';
+  host.dataset.implementation='procedural WebGL surface, DirectX-style parametric mesh';
   const shadowCanvas = document.createElement('canvas'); shadowCanvas.width = shadowCanvas.height = 128;
   const context = shadowCanvas.getContext('2d'), gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
   gradient.addColorStop(0, 'rgba(65,47,82,.18)'); gradient.addColorStop(1, 'rgba(65,47,82,0)'); context.fillStyle = gradient; context.fillRect(0, 0, 128, 128);
@@ -299,8 +306,8 @@ export function createSculpture(host, reduced) {
     if(scrolling){cancelAnimationFrame(raf);raf=0;draw(1/60,performance.now()/1000);host.dataset.renderState='scrolling';}
     else{previous=performance.now()/1000;dirty=true;wake();}
   });
-  const palettes = [{name:'Moonlight pearl', pearl:0xcac2d7, accent:0xeb9670}, {name:'Celadon', pearl:0x9fc6bf, accent:0xd8b87e}, {name:'Rose metal', pearl:0xc6a7b5, accent:0x8980bd}];
-  function swapColor() { color = (color + 1) % palettes.length; const p = palettes[color]; pearl.color.setHex(p.pearl); accent.color.setHex(p.accent); host.dataset.color = p.name; host.setAttribute('aria-label', `Interactive liquid surface, ${p.name}. Move to stir; click or press Space to change material.`); dirty = sceneDirty = true; wake(); }
+  const palettes = [{name:'Moonlight pearl', pearl:0xcac2d7}, {name:'Celadon', pearl:0x9fc6bf}, {name:'Rose metal', pearl:0xc6a7b5}];
+  function swapColor() { color = (color + 1) % palettes.length; const p = palettes[color]; pearl.color.setHex(p.pearl); host.dataset.color = p.name; host.setAttribute('aria-label', `Interactive procedurally generated single twisted sculpture, ${p.name}. Move to stir; click or press Space to change material.`); dirty = sceneDirty = true; wake(); }
   host.addEventListener('click', () => { if (!moved) swapColor(); });
   host.addEventListener('keydown', event => { if (event.code === 'Space' || event.key === ' ' || event.key === 'Enter') { event.preventDefault(); swapColor(); } });
   const toggle = document.querySelector('.motion-toggle');
