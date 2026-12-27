@@ -67,11 +67,13 @@ export function makeTwistedSculptureGeometry(segments = 96, sides = 36) {
     const curveV = Math.sign(v) * Math.pow(Math.abs(v), .82);
     const centerX = -.22 * Math.max(u, 0) + .10 * Math.max(-u, 0);
     const bias = .18 * span * (.55 + .45 * curveV);
-    const x = centerX + 1.58 * span * curveV + bias;
-    const y = 1.58 * u + .13 * span * (1 - curveV * curveV) - .08 * span * curveV * u;
+    const sideCurve = .30 * span * (1 - u * u);
+    const x = centerX + 1.58 * span * curveV + bias + sideCurve * (curveV >= 0 ? .18 : -.32);
+    const y = 1.58 * u + .13 * span * (1 - curveV * curveV) - .08 * span * curveV * u + .18 * sideCurve * curveV * (u > 0 ? -.8 : .2);
     const fold = .78 * u * span * (.76 * curveV + .24 * (1 - curveV * curveV));
     const roll = .22 * span * curveV * (1 - .35 * u);
-    const z = fold + roll + .045 * Math.exp(-(u * u) / .025) * (1 - .18 * curveV * curveV) + layer * .045;
+    const dome = .32 * span * (1 - curveV * curveV) * Math.abs(u);
+    const z = fold + roll + dome + .045 * Math.exp(-(u * u) / .025) * (1 - .18 * curveV * curveV) + layer * .045;
     return new THREE.Vector3(x, y, z);
   };
   for (let i = 0; i < rows; i++) {
