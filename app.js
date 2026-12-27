@@ -62,4 +62,4 @@ const imageDialog=document.querySelector('#image-dialog');
 document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{const img=document.querySelector('#lightbox-image');img.src=b.dataset.image;img.alt=b.dataset.caption;document.querySelector('#lightbox-caption').textContent=b.dataset.caption;imageDialog.showModal()}));
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.dialog-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
 const stage=document.querySelector('#sculpture');
-if(stage)import('./sculpture.js?v=20261227-twisted-sculpture').then(({createSculpture})=>createSculpture(stage,reduced)).catch(error=>console.warn('Using the static sculpture fallback',error));
+if(stage)import('./sculpture.js?v=20261227-triangular-surface').then(({createSculpture})=>createSculpture(stage,reduced)).catch(error=>console.warn('Using the static sculpture fallback',error));

@@ -54,6 +54,52 @@ export function makeRibbonGeometry(segments = 256, sides = 28) {
   geometry.computeBoundingSphere(); return geometry;
 }
 
+/**
+ * A single triangular twist band inspired by the reference sculpture.
+ * The centerline is sampled like a DirectX vertex shader and the strip is
+ * given a narrow rounded edge so the top and underside read as one object.
+ */
+export function makeTwistedSculptureGeometry(segments = 96, sides = 36) {
+  const positions = [], normals = [], uvs = [], indices = [], materialIds = [];
+  const rows = segments + 1, columns = sides + 1;
+  const point = (u, v, layer = 0) => {
+    const span = Math.pow(Math.max(0, 1 - Math.abs(u)), .62);
+    const curveV = Math.sign(v) * Math.pow(Math.abs(v), .82);
+    const centerX = -.22 * Math.max(u, 0) + .10 * Math.max(-u, 0);
+    const bias = .18 * span * (.55 + .45 * curveV);
+    const x = centerX + 1.58 * span * curveV + bias;
+    const y = 1.58 * u + .13 * span * (1 - curveV * curveV) - .08 * span * curveV * u;
+    const fold = .78 * u * span * (.76 * curveV + .24 * (1 - curveV * curveV));
+    const roll = .22 * span * curveV * (1 - .35 * u);
+    const z = fold + roll + .045 * Math.exp(-(u * u) / .025) * (1 - .18 * curveV * curveV) + layer * .045;
+    return new THREE.Vector3(x, y, z);
+  };
+  for (let i = 0; i < rows; i++) {
+    const u = -1 + 2 * i / segments;
+    for (let j = 0; j < columns; j++) {
+      const v = -1 + 2 * j / sides, p = point(u, v);
+      positions.push(p.x, p.y, p.z); uvs.push((v + 1) * .5, (u + 1) * .5);
+    }
+  }
+  for (let i = 0; i < segments; i++) for (let j = 0; j < sides; j++) {
+    const a = i * columns + j, b = a + 1, c = a + columns, d = c + 1;
+    indices.push(a, c, b, b, c, d);
+    materialIds.push(i < segments * .5 ? 1 : 0, i < segments * .5 ? 1 : 0);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices); geometry.computeVertexNormals();
+  let start = 0, count = 0, current = materialIds[0];
+  for (let i = 0; i < materialIds.length; i++) {
+    if (materialIds[i] !== current) { geometry.addGroup(start * 3, count * 3, current); start = i; count = 0; current = materialIds[i]; }
+    count++;
+  }
+  if (count) geometry.addGroup(start * 3, count * 3, current);
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
 export const ribbonMotion = {breath:.018, drag:.07, push:.1, falloff:1.25, maxForce:1.5};
 
 export function panelViewport(rect,width,height){
@@ -182,10 +228,12 @@ export function createSculpture(host, reduced) {
   const pmrem = new THREE.PMREMGenerator(renderer), env = pmrem.fromScene(room, .035);
   scene.environment = env.texture; pmrem.dispose(); room.traverse(object => { object.geometry?.dispose(); object.material?.dispose(); });
   const group = new THREE.Group(); scene.add(group);
-  const pearl=new THREE.MeshStandardMaterial({color:0xcac2d7,metalness:.9,roughness:.2,envMapIntensity:1.25,side:THREE.FrontSide});
+  const pearl=new THREE.MeshPhysicalMaterial({color:0x68739e,metalness:.72,roughness:.2,clearcoat:.45,clearcoatRoughness:.16,envMapIntensity:1.15,side:THREE.DoubleSide});
+  const inner=new THREE.MeshPhysicalMaterial({color:0xe4a07f,metalness:.32,roughness:.26,clearcoat:.2,envMapIntensity:1.05,side:THREE.DoubleSide});
+  const edge=new THREE.MeshStandardMaterial({color:0xa58da0,metalness:.5,roughness:.24,envMapIntensity:1.1,side:THREE.DoubleSide});
   // One continuous mesh keeps the form legible as a single coded sculpture.
-  const ribbon = new THREE.Mesh(makeRibbonGeometry(), pearl); ribbon.rotation.set(.35, -.3, -.28); group.add(ribbon);
-  host.dataset.shape='single twisted sculpture';
+  const ribbon = new THREE.Mesh(makeTwistedSculptureGeometry(), [pearl, inner, edge]); ribbon.rotation.set(.08, -.34, -.03); group.add(ribbon);
+  host.dataset.shape='single triangular twisted surface';
   host.dataset.implementation='procedural WebGL surface, DirectX-style parametric mesh';
   const shadowCanvas = document.createElement('canvas'); shadowCanvas.width = shadowCanvas.height = 128;
   const context = shadowCanvas.getContext('2d'), gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -250,14 +298,14 @@ export function createSculpture(host, reduced) {
     updatePanel();host.dataset.flowScope='viewport';host.dataset.sceneSize=`${target.width}x${target.height}`;
     host.dataset.pixelRatio=String(ratio);host.dataset.antialias=`MSAA ${target.samples}x + edge filter`;
     anchor.set(mobile ? .12 : 1.35, mobile ? (w < 380 ? -1 : -1.25) : .05, 0);group.position.copy(anchor);
-    group.scale.setScalar(mobile ? (w < 380 ? .57 : .64) : 1.18);
+    group.scale.setScalar(mobile ? (w < 380 ? .52 : .58) : .92);
     shadow.position.set(mobile ? .12 : 1.35, mobile ? -2.65 : -2, -1); dirty = sceneDirty = true; wake();
   }
   new ResizeObserver(resize).observe(host);addEventListener('resize',resize); resize();
   // Warm the solver before the first visible stroke, then present a zero field.
   const warmTime=performance.now()/1000;
   for(let i=0;i<6;i++){liquid.sample(.25+i*.008,.5,warmTime+i/60);liquid.advance(1/60,warmTime+i/60);}
-  liquid.reset();host.dataset.flow = 'resting'; host.dataset.color = 'Moonlight pearl';
+  liquid.reset();host.dataset.flow = 'resting'; host.dataset.color = 'Blue ember';
   document.addEventListener('portfolio-gesture',event=>{touchAxis=event.detail;});
   document.addEventListener('pointermove', event => {
     if (event.isPrimary === false || paused || scrolling) return;
@@ -306,8 +354,12 @@ export function createSculpture(host, reduced) {
     if(scrolling){cancelAnimationFrame(raf);raf=0;draw(1/60,performance.now()/1000);host.dataset.renderState='scrolling';}
     else{previous=performance.now()/1000;dirty=true;wake();}
   });
-  const palettes = [{name:'Moonlight pearl', pearl:0xcac2d7}, {name:'Celadon', pearl:0x9fc6bf}, {name:'Rose metal', pearl:0xc6a7b5}];
-  function swapColor() { color = (color + 1) % palettes.length; const p = palettes[color]; pearl.color.setHex(p.pearl); host.dataset.color = p.name; host.setAttribute('aria-label', `Interactive procedurally generated single twisted sculpture, ${p.name}. Move to stir; click or press Space to change material.`); dirty = sceneDirty = true; wake(); }
+  const palettes = [
+    {name:'Blue ember', pearl:0x68739e, inner:0xe4a07f, edge:0xa58da0},
+    {name:'Celadon', pearl:0x8eb5a9, inner:0xd9b47d, edge:0x8ba49a},
+    {name:'Rose metal', pearl:0x9a7190, inner:0xe29a88, edge:0xa7829c}
+  ];
+  function swapColor() { color = (color + 1) % palettes.length; const p = palettes[color]; pearl.color.setHex(p.pearl); inner.color.setHex(p.inner); edge.color.setHex(p.edge); host.dataset.color = p.name; host.setAttribute('aria-label', `Interactive procedurally generated single triangular twisted surface, ${p.name}. Move to stir; click or press Space to change material.`); dirty = sceneDirty = true; wake(); }
   host.addEventListener('click', () => { if (!moved) swapColor(); });
   host.addEventListener('keydown', event => { if (event.code === 'Space' || event.key === ' ' || event.key === 'Enter') { event.preventDefault(); swapColor(); } });
   const toggle = document.querySelector('.motion-toggle');
