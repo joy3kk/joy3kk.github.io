@@ -59,21 +59,22 @@ export function makeRibbonGeometry(segments = 256, sides = 28) {
  * The centerline is sampled like a DirectX vertex shader and the strip is
  * given a narrow rounded edge so the top and underside read as one object.
  */
-export function makeTwistedSculptureGeometry(segments = 96, sides = 36) {
-  const positions = [], normals = [], uvs = [], indices = [], materialIds = [];
+export function makeTwistedSculptureGeometry(segments = 96, sides = 48) {
+  const positions = [], uvs = [], indices = [];
   const rows = segments + 1, columns = sides + 1;
-  const point = (u, v, layer = 0) => {
+  const point = (u, v) => {
     const span = Math.pow(Math.max(0, 1 - Math.abs(u)), .62);
-    const curveV = Math.sign(v) * Math.pow(Math.abs(v), .82);
+    const curvedV = Math.sign(v) * Math.pow(Math.abs(v), .82);
     const centerX = -.22 * Math.max(u, 0) + .10 * Math.max(-u, 0);
-    const bias = .18 * span * (.55 + .45 * curveV);
+    const bias = .18 * span * (.55 + .45 * curvedV);
     const sideCurve = .30 * span * (1 - u * u);
-    const x = centerX + 1.58 * span * curveV + bias + sideCurve * (curveV >= 0 ? .18 : -.32);
-    const y = 1.58 * u + .13 * span * (1 - curveV * curveV) - .08 * span * curveV * u + .18 * sideCurve * curveV * (u > 0 ? -.8 : .2);
-    const fold = .78 * u * span * (.76 * curveV + .24 * (1 - curveV * curveV));
-    const roll = .22 * span * curveV * (1 - .35 * u);
-    const dome = .32 * span * (1 - curveV * curveV) * Math.abs(u);
-    const z = fold + roll + dome + .045 * Math.exp(-(u * u) / .025) * (1 - .18 * curveV * curveV) + layer * .045;
+    const rightArc = .38 * span * Math.max(u, 0) * (1 - u) * Math.max(curvedV, 0);
+    const x = centerX + 1.58 * span * curvedV + bias + sideCurve * (curvedV >= 0 ? .18 : -.32) + rightArc;
+    const y = 1.58 * u + .13 * span * (1 - curvedV * curvedV) - .08 * span * curvedV * u + .18 * sideCurve * curvedV * (u > 0 ? -.8 : .2) - .22 * rightArc;
+    const fold = .78 * u * span * (.76 * curvedV + .24 * (1 - curvedV * curvedV));
+    const roll = .22 * span * curvedV * (1 - .35 * u);
+    const dome = .32 * span * (1 - curvedV * curvedV) * Math.abs(u);
+    const z = fold + roll + dome + .15 * rightArc + .045 * Math.exp(-(u * u) / .025) * (1 - .18 * curvedV * curvedV);
     return new THREE.Vector3(x, y, z);
   };
   for (let i = 0; i < rows; i++) {
@@ -86,19 +87,26 @@ export function makeTwistedSculptureGeometry(segments = 96, sides = 36) {
   for (let i = 0; i < segments; i++) for (let j = 0; j < sides; j++) {
     const a = i * columns + j, b = a + 1, c = a + columns, d = c + 1;
     indices.push(a, c, b, b, c, d);
-    materialIds.push(i < segments * .5 ? 1 : 0, i < segments * .5 ? 1 : 0);
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(indices); geometry.computeVertexNormals();
-  let start = 0, count = 0, current = materialIds[0];
-  for (let i = 0; i < materialIds.length; i++) {
-    if (materialIds[i] !== current) { geometry.addGroup(start * 3, count * 3, current); start = i; count = 0; current = materialIds[i]; }
-    count++;
-  }
-  if (count) geometry.addGroup(start * 3, count * 3, current);
-  geometry.computeBoundingSphere();
+  geometry.setIndex(indices); geometry.computeVertexNormals(); geometry.computeBoundingSphere();
+  const colors = new Float32Array(positions.length);
+  const setSurfacePalette = (topHex, bottomHex) => {
+    const top = new THREE.Color(topHex), bottom = new THREE.Color(bottomHex), color = new THREE.Color();
+    const normal = geometry.attributes.normal;
+    for (let i = 0; i < geometry.attributes.position.count; i++) {
+      const u = geometry.attributes.uv.getY(i), mix = Math.pow(1 - u, .78);
+      color.copy(top).lerp(bottom, mix);
+      const lift = .88 + .12 * Math.max(0, normal.getZ(i));
+      colors[i * 3] = color.r * lift; colors[i * 3 + 1] = color.g * lift; colors[i * 3 + 2] = color.b * lift;
+    }
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geometry.attributes.color.needsUpdate = true;
+  };
+  geometry.userData.setSurfacePalette = setSurfacePalette;
+  setSurfacePalette(0x68739e, 0xe4a07f);
   return geometry;
 }
 
@@ -230,12 +238,11 @@ export function createSculpture(host, reduced) {
   const pmrem = new THREE.PMREMGenerator(renderer), env = pmrem.fromScene(room, .035);
   scene.environment = env.texture; pmrem.dispose(); room.traverse(object => { object.geometry?.dispose(); object.material?.dispose(); });
   const group = new THREE.Group(); scene.add(group);
-  const pearl=new THREE.MeshPhysicalMaterial({color:0x68739e,metalness:.72,roughness:.2,clearcoat:.45,clearcoatRoughness:.16,envMapIntensity:1.15,side:THREE.DoubleSide});
-  const inner=new THREE.MeshPhysicalMaterial({color:0xe4a07f,metalness:.32,roughness:.26,clearcoat:.2,envMapIntensity:1.05,side:THREE.DoubleSide});
-  const edge=new THREE.MeshStandardMaterial({color:0xa58da0,metalness:.5,roughness:.24,envMapIntensity:1.1,side:THREE.DoubleSide});
+  const geometry=makeTwistedSculptureGeometry();
+  const pearl=new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,metalness:.72,roughness:.2,clearcoat:.45,clearcoatRoughness:.16,envMapIntensity:1.15,side:THREE.DoubleSide});
   // One continuous mesh keeps the form legible as a single coded sculpture.
-  const ribbon = new THREE.Mesh(makeTwistedSculptureGeometry(), [pearl, inner, edge]); ribbon.rotation.set(.08, -.34, -.03); group.add(ribbon);
-  host.dataset.shape='single triangular twisted surface';
+  const ribbon = new THREE.Mesh(geometry, pearl); ribbon.rotation.set(.08, -.34, -.03); group.add(ribbon);
+  host.dataset.shape='continuous triangular twisted surface';
   host.dataset.implementation='procedural WebGL surface, DirectX-style parametric mesh';
   const shadowCanvas = document.createElement('canvas'); shadowCanvas.width = shadowCanvas.height = 128;
   const context = shadowCanvas.getContext('2d'), gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -357,11 +364,11 @@ export function createSculpture(host, reduced) {
     else{previous=performance.now()/1000;dirty=true;wake();}
   });
   const palettes = [
-    {name:'Blue ember', pearl:0x68739e, inner:0xe4a07f, edge:0xa58da0},
-    {name:'Celadon', pearl:0x8eb5a9, inner:0xd9b47d, edge:0x8ba49a},
-    {name:'Rose metal', pearl:0x9a7190, inner:0xe29a88, edge:0xa7829c}
+    {name:'Blue ember', top:0x68739e, bottom:0xe4a07f},
+    {name:'Celadon', top:0x8eb5a9, bottom:0xd9b47d},
+    {name:'Rose metal', top:0x9a7190, bottom:0xe29a88}
   ];
-  function swapColor() { color = (color + 1) % palettes.length; const p = palettes[color]; pearl.color.setHex(p.pearl); inner.color.setHex(p.inner); edge.color.setHex(p.edge); host.dataset.color = p.name; host.setAttribute('aria-label', `Interactive procedurally generated single triangular twisted surface, ${p.name}. Move to stir; click or press Space to change material.`); dirty = sceneDirty = true; wake(); }
+  function swapColor() { color = (color + 1) % palettes.length; const p = palettes[color]; geometry.userData.setSurfacePalette(p.top,p.bottom); host.dataset.color = p.name; host.setAttribute('aria-label', `Interactive procedurally generated continuous triangular twisted surface, ${p.name}. Move to stir; click or press Space to change material.`); dirty = sceneDirty = true; wake(); }
   host.addEventListener('click', () => { if (!moved) swapColor(); });
   host.addEventListener('keydown', event => { if (event.code === 'Space' || event.key === ' ' || event.key === 'Enter') { event.preventDefault(); swapColor(); } });
   const toggle = document.querySelector('.motion-toggle');
