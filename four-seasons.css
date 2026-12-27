@@ -1,1 +1,115 @@
-html{scroll-behavior:smooth;scroll-padding-top:105px}.seasons-page{background:var(--paper,#f7f6f2)}.seasons-page .project-opening{padding-top:45px}.seasons-page em{font-family:Georgia,serif;font-weight:400}.seasons-content{max-width:1600px;margin:auto;padding:0 5.4%}.seasons-links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:25px}.seasons-links a{display:inline-flex;align-items:center;min-height:44px;font-size:12px}.seasons-content figure{margin:0}.seasons-content figure button{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;border-radius:7px;overflow:hidden;cursor:zoom-in}.seasons-content img{display:block;width:100%;height:auto}.seasons-content figcaption{font-size:11px;line-height:1.7;color:#65616a;margin-top:12px}.seasons-content button:hover .image-expand,.seasons-content button:focus-visible .image-expand{opacity:1}.seasons-section{padding:65px 0;border-bottom:1px solid var(--line)}.seasons-heading{display:grid;grid-template-columns:1fr 1fr;gap:15px 7%;align-items:end;margin-bottom:30px}.seasons-heading>.eyebrow{grid-column:1/-1}.seasons-heading h2{font-size:clamp(32px,3.5vw,55px);line-height:1.08;font-weight:400;letter-spacing:-1.6px;margin:12px 0 0}.seasons-heading p,.seasons-explanation p,.seasons-credits p{font-size:14px;line-height:1.85;color:#65616a;margin:0}.seasons-grid{margin-top:0}.seasons-grid img{max-height:none;width:100%}.seasons-note{max-width:850px;font-size:12px;line-height:1.8;color:#79717f;margin:25px 0 0}.seasons-feature{max-width:1000px;margin:35px auto 0}.seasons-explanation{display:grid;grid-template-columns:1fr 2.5fr;gap:24px 6%;max-width:1000px;margin:35px auto}.seasons-explanation h3,.seasons-credits h3{font-size:20px;font-weight:400;margin:0}.seasons-credits{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-bottom:0}.seasons-credits h2{font-size:38px;letter-spacing:-1.5px;font-weight:400;margin:20px 0}.seasons-credits h3{margin:0 0 15px}.seasons-credits p+h3{margin-top:25px}.seasons-credits .text-link{margin-top:18px}.seasons-page section{scroll-margin-top:25px}@media(max-width:650px){html{scroll-padding-top:85px}.seasons-content{padding:0 7%}.seasons-heading,.seasons-credits{display:block}.seasons-heading h2{font-size:36px;margin:18px 0}.seasons-heading p{font-size:13px}.seasons-section{padding:40px 0}.seasons-explanation{display:block}.seasons-explanation h3{margin:25px 0 10px}.seasons-explanation p,.seasons-credits p{font-size:13px}.seasons-credits>div+div{margin-top:30px}.seasons-grid{grid-template-columns:1fr}.seasons-links{gap:0 20px}.seasons-content figcaption{font-size:10px}.seasons-page .project-opening h1{font-size:46px}.seasons-feature{margin-top:25px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.seasons-page{--forest:#173e36;--forest-dark:#102f2a;--sage:#e2e9e1;--rose:#ecc4d9;--muted:#626d66;background:var(--paper);font-size:16px;line-height:1.6}
+.seasons-page h1,.seasons-page h2,.seasons-page h3,.seasons-page p,.seasons-page figure{margin:0}
+.seasons-page em{font-family:var(--serif);font-weight:400}
+.seasons-page>.nav{position:relative;inset:auto}
+.page-width{width:89.2%;max-width:1480px;margin-inline:auto}
+.section-label{display:block;font-size:13px;line-height:1.5;letter-spacing:.14em;font-weight:400}
+.seasons-page h2{font-size:clamp(34px,4.2vw,62px);font-weight:400;letter-spacing:-.045em;line-height:1.06}
+.seasons-page section[id]{scroll-margin-top:28px}
+.case-prelude{display:flex;justify-content:space-between;gap:20px;align-items:center;padding-block:26px;font-size:13px;letter-spacing:.08em}
+.case-prelude>a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;letter-spacing:0;font-size:14px}
+.case-prelude>span:last-child{color:var(--muted)}
+.film-hero{position:relative;color:var(--paper)}
+.film-media{position:relative;overflow:hidden;border-radius:10px;background:var(--forest-dark)}
+.film-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.film-media video:focus-visible{outline-offset:-5px}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,27,22,.77),rgba(7,29,24,.36) 56%,rgba(7,29,24,.08)),linear-gradient(0deg,rgba(7,29,24,.42),transparent 46%);transition:opacity .35s}
+.hero-copy{color:var(--paper);position:absolute;left:5%;top:10%;pointer-events:none;transition:opacity .35s;max-width:90%}
+.seasons-page .hero-copy h1,.seasons-page .hero-copy p,.seasons-page .hero-copy .hero-kicker{color:inherit}
+.hero-kicker{display:block;font-size:13px;letter-spacing:.16em;margin-bottom:28px}
+.seasons-page h1{font-size:clamp(58px,8.1vw,130px);font-weight:400;line-height:.97;letter-spacing:-.055em}
+.seasons-page h1 em{display:inline-block;font-size:1.08em;margin-top:.03em}
+.hero-copy>p{margin-top:30px;font-size:clamp(17px,1.55vw,23px);line-height:1.45;letter-spacing:-.02em}
+.hero-play{position:absolute;right:5%;bottom:8%;display:flex;align-items:center;gap:18px;text-align:left;min-height:74px;color:var(--paper);padding:0}
+.play-disc{display:grid;place-items:center;background:var(--rose);color:var(--forest-dark);border-radius:50%;height:76px;width:76px;transition:transform .2s}
+.play-disc svg{width:27px;height:27px;margin-left:-3px}
+.hero-play:hover .play-disc{transform:scale(1.06)}
+.hero-play>span+span{font-size:20px;line-height:1.35}
+.hero-play small{display:block;font-size:12px;letter-spacing:.08em;margin-top:8px}
+.film-hero.has-started .hero-shade,.film-hero.has-started .hero-copy{opacity:0}
+.film-hero.has-started .hero-play{visibility:hidden;pointer-events:none}
+.film-media .media-status{margin:0;padding:12px 20px;font-size:14px;color:var(--paper)}
+.film-navigation{padding-top:25px}
+.film-navigation>.section-label{font-size:12px;color:var(--muted);margin-bottom:9px}
+.film-chapters{display:flex;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#afbab2 transparent}
+.film-chapters button{flex:1 0 155px;text-align:left;border-bottom:1px solid var(--line);min-height:78px;padding:12px 16px 18px 0;font-size:15px;line-height:1.4}
+.film-chapters button>span{display:block;font-size:13px;color:var(--muted);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.film-chapters button:hover,.film-chapters button[aria-pressed=true]{border-bottom:2px solid var(--forest);color:var(--forest)}
+.film-chapters button:disabled{opacity:.55}
+.project-brief{display:grid;grid-template-columns:1fr 1.25fr;gap:10%;padding-block:100px}
+.project-brief .section-label{margin-bottom:22px;color:var(--muted)}
+.project-brief h2{font-size:clamp(31px,3.2vw,47px)}
+.brief-copy>p{font-size:18px;line-height:1.8;max-width:56ch}
+.brief-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);margin-top:30px;padding-top:20px}
+.brief-facts span{display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.brief-facts strong{display:block;font-size:14px;font-weight:400;line-height:1.5}
+.season-section{background:var(--sage);padding-block:90px 80px}
+.section-heading{display:grid;grid-template-columns:1.2fr 1fr;gap:10%;align-items:end;margin-bottom:42px}
+.section-heading .section-label{margin-bottom:23px;color:var(--muted)}
+.section-heading>p{max-width:43ch;font-size:16px;line-height:1.85;color:#47594e}
+.season-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(23,62,54,.23);margin-bottom:24px}
+.season-tabs button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;border-radius:6px 6px 0 0;min-height:68px;color:var(--forest)}
+.season-tabs button>span{font:26px/1.1 var(--serif)}
+.season-tabs small{font-size:12px;letter-spacing:.1em}
+.season-tabs button[aria-selected=true]{background:var(--forest);color:var(--paper)}
+.season-tabs button:not([aria-selected=true]):hover{background:rgba(255,255,255,.36)}
+.scene-image{position:relative;display:block;width:100%;padding:0;border:0;overflow:hidden;border-radius:6px;background:#cdd6cb;cursor:zoom-in}
+.scene-image img{display:block;width:100%;height:auto}
+.season-zoom{aspect-ratio:16/9}
+.season-zoom img{height:100%;object-fit:cover}
+.zoom-cue{position:absolute;right:18px;bottom:18px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--forest);box-shadow:0 2px 10px #0001}
+.zoom-cue svg{width:20px;height:20px}
+.scene-image:hover .zoom-cue{background:var(--rose)}
+.season-caption{display:grid;grid-template-columns:1fr 1.8fr 1fr;align-items:center;gap:35px;margin-top:25px}
+.season-caption h3{font:38px/1.1 var(--serif);color:var(--forest)}
+.season-caption p{font-size:16px;color:#47594e;max-width:48ch}
+.season-caption>span{text-align:right;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.technical-note{border-top:1px solid var(--line);margin-top:35px;font-size:16px}
+.technical-note>summary{display:flex;justify-content:space-between;gap:24px;align-items:center;min-height:58px;cursor:pointer;list-style:none;font-size:15px}
+.technical-note>summary::-webkit-details-marker{display:none}
+.technical-note>summary>span{font-size:24px;font-weight:300}
+.technical-note[open]>summary>span{transform:rotate(45deg)}
+.technical-note>p{max-width:85ch;line-height:1.85;padding:10px 0 22px;color:inherit}
+.water-section{background:var(--forest-dark);color:var(--paper);padding-block:100px 80px}
+.water-section .section-label{color:#b8cec0}
+.water-section .section-heading>p{color:#d5e1d9}
+.water-composition{display:grid;grid-template-columns:1.75fr 1fr;gap:32px;align-items:start}
+.water-main .scene-image{aspect-ratio:1.3}
+.water-main img{height:100%;object-fit:cover}
+.water-details{display:grid;gap:26px}
+.water-details .scene-image{aspect-ratio:16/9}
+.water-details img{height:100%;object-fit:cover}
+.scene-figure figcaption{font-size:14px;line-height:1.65;margin-top:13px;color:var(--muted)}
+.water-section figcaption{color:#c5d7cc}
+.water-footnote{display:flex;justify-content:space-between;align-items:center;gap:35px;border-top:1px solid #ffffff30;margin-top:38px;padding-top:24px}
+.water-footnote>p{max-width:58ch;color:#d5e1d9;font-size:16px}
+.text-action{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:8px 0;border-bottom:1px solid currentColor;font-size:15px;line-height:1.5;text-align:left}
+.water-footnote .text-action{color:var(--rose);white-space:nowrap}
+.water-section .technical-note{border-color:#ffffff30;color:#d5e1d9}
+.surface-section{padding-block:100px}
+.surface-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.surface-grid .scene-image{aspect-ratio:4/3}
+.surface-grid img{height:100%;object-fit:cover}
+.surface-grid figcaption{display:none}
+.surface-grid h3{font:36px/1.1 var(--serif);margin:25px 0 15px}
+.surface-grid article>p{font-size:16px;line-height:1.8;color:var(--muted);max-width:34ch;min-height:87px}
+.surface-grid .text-action{margin-top:15px;color:var(--forest)}
+.contribution-section{background:#eae8ee;padding-block:85px}
+.contribution-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:12%}
+.contribution-layout .section-label{color:var(--muted);margin-bottom:25px}
+.contribution-layout h2{font-size:clamp(32px,3.6vw,52px)}
+.contribution-copy h3{font-size:20px;font-weight:400;margin-bottom:20px}
+.contribution-copy>p{font-size:16px;line-height:1.9;margin-top:18px}
+.contribution-copy .technical-note{margin-top:25px}
+.case-ending{padding-block:70px 60px}
+.case-ending>.section-label{color:var(--muted);margin-bottom:20px}
+.case-ending>a{display:flex;justify-content:space-between;align-items:center;font-size:clamp(40px,5.5vw,80px);line-height:1.1;letter-spacing:-.04em;gap:15px}
+.case-ending>a>span{font-size:.9em;color:var(--forest)}
+.seasons-page .archive-footer{padding-block:25px;font-size:14px}
+.seasons-page .archive-footer .site-footer-links{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%;gap:20px}
+.seasons-page .evidence-dialog p{font-size:14px}
+@media(min-width:1800px){.hero-copy{top:13%}}
+@media(max-width:1050px){.hero-kicker{margin-bottom:20px}.hero-copy>p{margin-top:22px}.hero-play{gap:12px}.play-disc{height:64px;width:64px}.hero-play>span+span{font-size:17px}.hero-play small{font-size:11px}.project-brief,.section-heading{gap:6%}.brief-facts{grid-template-columns:1fr;gap:16px}.brief-facts>div{display:flex;justify-content:space-between;gap:20px}.brief-facts span{margin:0}.brief-facts strong{text-align:right}.season-tabs button{padding:18px 15px}.season-tabs button>span{font-size:24px}.season-tabs small{font-size:11px}.water-composition{gap:24px;grid-template-columns:1.5fr 1fr}.water-details{gap:20px}.water-main .scene-image{aspect-ratio:1.02}.surface-grid{gap:20px}.surface-grid article>p{min-height:115px}}
+@media(max-width:700px){.page-width{width:86%}.case-prelude{padding-block:16px 23px;font-size:11px;gap:12px}.case-prelude>span:nth-child(2){display:none}.case-prelude>a{font-size:14px}.film-hero{color:var(--ink);display:flex;flex-direction:column}.hero-copy{color:var(--ink);position:relative;inset:auto;max-width:none;order:-1;margin-bottom:28px;pointer-events:auto}.hero-kicker{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-bottom:21px}.seasons-page h1{font-size:clamp(42px,12.7vw,78px);line-height:1.02;letter-spacing:-.05em}.seasons-page h1 em{font-size:1.04em}.hero-copy>p{font-size:17px;line-height:1.6;margin-top:20px}.hero-copy>p br{display:none}.hero-copy>p br:after{content:' '}.hero-shade{display:none}.film-hero.has-started .hero-copy{opacity:1}.film-media{border-radius:7px}.hero-play{left:calc(50% - 30px);right:auto;bottom:calc(86vw * 9 / 32 - 30px);color:var(--forest)}.play-disc{width:60px;height:60px;box-shadow:0 3px 24px #102f2a25}.hero-play>span+span{display:none}.hero-play{min-height:60px}.film-navigation{padding-top:22px}.film-chapters button{flex-basis:145px;min-height:78px;font-size:14px}.project-brief{display:block;padding-block:60px}.project-brief h2{font-size:34px}.project-brief .section-label{margin-bottom:18px}.brief-copy>p{font-size:16px;margin-top:25px}.brief-facts{grid-template-columns:1fr;gap:17px;margin-top:25px}.brief-facts>div{display:flex;justify-content:space-between;align-items:center;gap:20px}.season-section,.water-section,.surface-section{padding-block:60px}.section-heading{display:block;margin-bottom:30px}.section-heading .section-label{font-size:12px;margin-bottom:20px}.seasons-page h2{font-size:37px}.section-heading>p{font-size:16px;line-height:1.8;margin-top:25px}.season-tabs{margin-bottom:18px}.season-tabs button{flex-direction:column;gap:9px;justify-content:center;padding:15px 5px;min-height:80px}.season-tabs button>span{font-size:20px}.season-tabs small{font-size:10px;letter-spacing:.06em}.season-zoom{aspect-ratio:4/3}.season-caption{display:block;margin-top:20px}.season-caption h3{font-size:32px}.season-caption p{margin-top:14px}.season-caption>span{display:block;text-align:left;margin-top:18px;font-size:11px}.zoom-cue{right:12px;bottom:12px}.technical-note{margin-top:26px}.technical-note>summary{font-size:15px;min-height:60px}.water-composition{display:block}.water-main .scene-image{aspect-ratio:4/3}.water-details{grid-template-columns:1fr 1fr;gap:17px;margin-top:28px}.water-details .scene-image{aspect-ratio:1}.water-details figcaption{font-size:13px}.water-footnote{display:block;margin-top:30px;padding-top:22px}.water-footnote>.text-action{margin-top:15px;white-space:normal}.surface-grid{display:block}.surface-grid>article+article{margin-top:42px}.surface-grid .scene-image{aspect-ratio:4/3}.surface-grid h3{font-size:32px;margin-top:22px}.surface-grid article>p{min-height:0;max-width:none}.surface-grid .text-action{margin-top:12px}.contribution-section{padding-block:60px}.contribution-layout{display:block}.contribution-copy{margin-top:35px}.case-ending{padding-block:50px}.case-ending>a{font-size:48px}.seasons-page .archive-footer{margin-inline:7%;padding-block:20px;font-size:13px}.seasons-page .archive-footer .site-footer-links{gap:14px}.seasons-page .archive-footer .site-footer-links>span{width:100%}}
+@media(max-width:380px){.seasons-page h1{font-size:12.4vw}.season-tabs button>span{font-size:18px}.water-details{grid-template-columns:1fr}.water-details .scene-image{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.hero-shade,.hero-copy,.play-disc{transition:none}}

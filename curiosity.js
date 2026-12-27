@@ -1,3 +1,5 @@
+import './site-optimization.js?v=20261227-p0';
+
 const KEY='lin-zhuona-curiosity-v1';
 export function cleanClicks(value){return Number.isSafeInteger(value)&&value>=0?Math.min(value,1e12):0;}
 export function parseClicks(raw){try{return cleanClicks(JSON.parse(raw)?.clicks);}catch{return 0;}}

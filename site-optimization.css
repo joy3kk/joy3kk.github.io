@@ -1,0 +1,121 @@
+.portfolio-focus {
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 92%, var(--lilac));
+}
+
+.portfolio-focus-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr);
+  gap: clamp(32px, 7vw, 120px);
+  align-items: end;
+}
+
+.portfolio-focus-heading h2 {
+  max-width: 760px;
+  margin-top: 24px;
+  font-size: clamp(42px, 6vw, 88px);
+  line-height: .98;
+  letter-spacing: -3px;
+  font-weight: 400;
+}
+
+.portfolio-focus-heading h2 em {
+  color: #756282;
+}
+
+.portfolio-focus-heading p {
+  max-width: 360px;
+  color: #515057;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.portfolio-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: clamp(42px, 7vw, 92px);
+  border-top: 1px solid var(--line);
+}
+
+.portfolio-focus-card {
+  min-height: 180px;
+  padding: 22px 24px 24px 0;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: background-color .25s ease, padding .25s ease;
+}
+
+.portfolio-focus-card:not(:first-child) { padding-left: 24px; }
+.portfolio-focus-card:last-child { border-right: 0; }
+.portfolio-focus-card:hover { padding-top: 30px; background: rgb(255 255 255 / 36%); }
+.portfolio-focus-card span { color: #756282; font-size: 10px; letter-spacing: 1.2px; }
+.portfolio-focus-card strong { font-size: 20px; font-weight: 400; line-height: 1.2; }
+.portfolio-focus-card small { max-width: 180px; color: #5b5a61; font-size: 11px; line-height: 1.7; }
+.portfolio-focus-card b { margin-top: auto; font-size: 16px; font-weight: 400; }
+
+.portfolio-optimized .hero-copy { max-width: 520px; }
+.portfolio-optimized .nav-caption { max-width: 360px; }
+
+.work-feature .work-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(12 12 14 / 18%), transparent 34%, rgb(12 12 14 / 30%));
+}
+
+.work-feature .work-media > img { object-fit: cover; }
+.work-feature .visual-tag { color: #f7f6f2; text-shadow: 0 2px 7px rgb(0 0 0 / 50%); }
+.work-feature .visual-caption { top: 64px; bottom: auto; color: #f7f6f2; text-shadow: 0 3px 16px rgb(0 0 0 / 35%); }
+.work-feature-ember .work-visual { background: #302721; }
+.work-feature-ember .work-media > img { object-position: 50% 45%; }
+.work-feature-painting .work-visual { background: #65402e; }
+.work-feature-painting .visual-caption { font-family: var(--sans); font-style: normal; font-weight: 500; }
+.work-feature-spike .work-visual { background: #030504; }
+.work-feature-spike .work-media > img { object-position: 50% 35%; }
+.work-feature-seasons .work-visual { background: #263b3b; }
+.work-feature-seasons .work-media > img { object-position: 50% 50%; }
+
+/* Shared text tokens stay readable on the paper surfaces. */
+.archive-meta,
+.archive-copy p,
+.archive-footer,
+.project-topline,
+.project-opening .project-lead,
+.project-primary figcaption,
+.project-notes > .eyebrow,
+.project-source,
+.project-gallery-heading > .eyebrow,
+.project-gallery figcaption,
+.project-film p,
+.evidence-dialog p,
+.curiosity-opening p,
+.xp-panel .xp-readout {
+  color: #5f5c66;
+}
+
+.portfolio-meta-note {
+  color: #5f5c66;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+@media (max-width: 800px) {
+  .portfolio-focus-heading { grid-template-columns: 1fr; gap: 24px; }
+  .portfolio-focus-heading h2 { letter-spacing: -1.8px; }
+  .portfolio-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-focus-card:nth-child(2) { border-right: 0; }
+  .portfolio-focus-card:nth-child(3), .portfolio-focus-card:nth-child(4) { border-top: 1px solid var(--line); }
+  .portfolio-focus-card:nth-child(3) { padding-left: 0; }
+}
+
+@media (max-width: 520px) {
+  .portfolio-focus-heading h2 { font-size: clamp(38px, 12vw, 58px); }
+  .portfolio-focus-grid { grid-template-columns: 1fr; }
+  .portfolio-focus-card, .portfolio-focus-card:not(:first-child) { min-height: 0; padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .portfolio-focus-card:last-child { border-bottom: 0; }
+  .portfolio-focus-card:nth-child(3), .portfolio-focus-card:nth-child(4) { border-top: 0; }
+}

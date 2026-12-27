@@ -14,3 +14,8 @@ Implementation evidence: INTERACTION_QUICKSTART.md, INTERACTION_EXPANSION.md,
 WATERLINE_FIX.md, WET_LENS.md, GRASS_IDLE_RECOVERY_20260927.md, assets_manifest.csv.
 Weather/interaction captures: September 2026. Wet-lens records: October 2026.
 Validation scope: documented editor PIE checks. GPU performance and a packaged build remain unverified.
+
+Video: Four-Seasons-Observatory-Demo.mp4, recorded 8 December 2026.
+Dedicated UE 5.8 recording copy controlled through Epic ModelContextProtocol native MCP.
+The video uses scripted PIE movement, weather preset switching and camera staging.
+The existing UE 5.7.4 project assets provide all environmental and camera effects.

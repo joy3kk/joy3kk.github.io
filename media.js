@@ -1,5 +1,6 @@
 const downloads = new WeakMap();
 const notices = new WeakMap();
+const preparationSchedules = new WeakMap();
 
 function status(video, text) {
   let note = notices.get(video);
@@ -56,15 +57,40 @@ export function prepareVideo(video) {
   return pending;
 }
 
+function needsPreparation(video) {
+  return video.readyState >= 2 && Number.isFinite(video.duration) && video.duration > 0 &&
+    !video.currentSrc.startsWith('blob:') &&
+    (!video.seekable.length || video.seekable.end(video.seekable.length - 1) < video.duration - .25);
+}
+
+function schedulePreparation(video) {
+  if (preparationSchedules.has(video) || downloads.has(video) || !needsPreparation(video)) return;
+  const prepare = () => {
+    preparationSchedules.delete(video);
+    if (needsPreparation(video)) prepareVideo(video).catch(() => {});
+  };
+  if (typeof requestIdleCallback === 'function') {
+    const id = requestIdleCallback(prepare, {timeout: 1200});
+    preparationSchedules.set(video, {kind: 'idle', id});
+  } else {
+    const id = setTimeout(prepare, 250);
+    preparationSchedules.set(video, {kind: 'timeout', id});
+  }
+}
+
 export function watchVideo(video) {
   const check = () => {
-    if (video.readyState >= 2 && Number.isFinite(video.duration) && video.duration > 0 &&
-        !video.currentSrc.startsWith('blob:') && (!video.seekable.length || video.seekable.end(video.seekable.length - 1) < video.duration - .25)) {
-      prepareVideo(video).catch(() => {});
-    }
+    if (needsPreparation(video)) video.dataset.mediaNeedsPreparation = 'true';
   };
   video.addEventListener('loadeddata', check);
-  video.addEventListener('play', check);
+  video.addEventListener('play', () => {
+    check();
+    if (video.dataset.mediaNeedsPreparation === 'true') schedulePreparation(video);
+  });
+  video.addEventListener('seeking', () => {
+    check();
+    if (video.dataset.mediaNeedsPreparation === 'true') prepareVideo(video).catch(() => {});
+  });
   check();
 }
 

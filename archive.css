@@ -24,6 +24,9 @@
 .archive-visual.film{aspect-ratio:16/9;background:#151519}
 .archive-visual.film img{object-fit:contain}
 .archive-project:hover .archive-visual img{transform:scale(1.025)}
+#p15 .archive-visual{aspect-ratio:auto;background:#0b1021;display:block}
+#p15 .archive-visual img{height:auto;object-fit:contain;transform:none}
+#p15 .archive-arrow{display:none}
 .archive-arrow{position:absolute;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:23px;transition:rotate .25s}
 .archive-project:hover .archive-arrow{rotate:45deg}
 .archive-copy{padding:23px 0 0}
