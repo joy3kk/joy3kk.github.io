@@ -3,6 +3,7 @@ import {createScreenWater} from './screen-water.js?v=20261028-meniscus';
 import {createSculptureBody} from './sculpture-body.js?v=20261026-clear';
 import {chooseFrameStride,createFrameCadence} from './ribbon-input.js?v=20261026-clear';
 import {createPageBackdrop} from './page-backdrop.js?v=20261027-ready';
+import {GLTFLoader} from './assets/GLTFLoader.js';
 
 /**
  * Build one continuous twisted surface from a parametric centerline.
@@ -240,10 +241,53 @@ export function createSculpture(host, reduced) {
   const group = new THREE.Group(); scene.add(group);
   const geometry=makeTwistedSculptureGeometry();
   const pearl=new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,metalness:.72,roughness:.2,clearcoat:.45,clearcoatRoughness:.16,envMapIntensity:1.15,side:THREE.DoubleSide});
-  // One continuous mesh keeps the form legible as a single coded sculpture.
+  // Keep the procedural surface as a fallback while the downloaded Sketchfab mesh loads.
   const ribbon = new THREE.Mesh(geometry, pearl); ribbon.rotation.set(.08, -.34, -.03); group.add(ribbon);
-  host.dataset.shape='continuous triangular twisted surface';
-  host.dataset.implementation='procedural WebGL surface, DirectX-style parametric mesh';
+  let importedMaterials=[];
+  const loader=new GLTFLoader();
+  loader.load(new URL('./assets/abstract-sculptural-form.glb',import.meta.url).href, gltf=>{
+    const root=gltf.scene;
+    const materials=[];
+    root.traverse(part=>{
+      if(!part.isMesh)return;
+      part.castShadow=false;part.receiveShadow=false;
+      const list=Array.isArray(part.material)?part.material:[part.material];
+      list.forEach(material=>{
+        if(!material)return;
+        material.side=THREE.DoubleSide;
+        material.envMapIntensity=1.15;
+        material.color.set(0xffffff);
+        material.vertexColors=true;
+        material.metalness=.68;
+        material.roughness=.22;
+        materials.push(material);
+      });
+      const position=part.geometry.getAttribute('position');
+      if(position){
+        const colors=new Float32Array(position.count*3);
+        const top=new THREE.Color(0x7d86b6),middle=new THREE.Color(0xd9d6e5),bottom=new THREE.Color(0xe6a078),color=new THREE.Color();
+        for(let i=0;i<position.count;i++){
+          const y=THREE.MathUtils.clamp((position.getY(i)+1)*.5,0,1);
+          if(y<.5)color.copy(bottom).lerp(middle,y*2);
+          else color.copy(middle).lerp(top,(y-.5)*2);
+          colors[i*3]=color.r;colors[i*3+1]=color.g;colors[i*3+2]=color.b;
+        }
+        part.geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+      }
+    });
+    root.rotation.set(.15,-.30,.02);
+    root.scale.setScalar(1.72);
+    importedRoot=root;
+    ribbon.visible=false;
+    group.add(root);
+    importedMaterials=materials;
+    host.dataset.shape='Sketchfab Abstract Sculptural Form';
+    host.dataset.implementation='downloaded editable GLB mesh';
+    host.setAttribute('aria-label','Interactive Sketchfab Abstract Sculptural Form. Move to stir; click or press Space to change material.');
+    dirty=sceneDirty=true;wake();
+  },undefined,error=>console.warn('Sketchfab GLB fallback',error));
+  host.dataset.shape='Sketchfab Abstract Sculptural Form loading';
+  host.dataset.implementation='downloaded editable GLB mesh with procedural fallback';
   const shadowCanvas = document.createElement('canvas'); shadowCanvas.width = shadowCanvas.height = 128;
   const context = shadowCanvas.getContext('2d'), gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
   gradient.addColorStop(0, 'rgba(65,47,82,.18)'); gradient.addColorStop(1, 'rgba(65,47,82,0)'); context.fillStyle = gradient; context.fillRect(0, 0, 128, 128);
@@ -269,7 +313,8 @@ export function createSculpture(host, reduced) {
   let paused = reduced.matches, visible = true, inView = true, dirty = true, sceneDirty=true, animating = false, previous = 0;
   const anchor=new THREE.Vector3();
   let inside=false,color=0;
-  let dragging=false,moved=false,startX=0,startY=0,touchAxis='pending';
+  let importedRoot=null,dragging=false,moved=false,startX=0,startY=0,dragLastX=0,dragLastY=0,touchAxis='pending';
+  let dragTargetX=.15,dragTargetY=-.30,dragVelocityX=0,dragVelocityY=0;
   let raf=0,scrollRaf=0,reportFrames=0,lastDraw=0,scrolling=false,pointerEvent=null,pointerBounds=null,frameIndex=0,frameStride=1,lastCallback=0;
   const callbackTimes=[],cadence=createFrameCadence();let refreshMs=1000/60;
   const frameTimes=[];let renderCount=0,cpuTime=0,inputTime=0,inputCount=0;
@@ -306,7 +351,7 @@ export function createSculpture(host, reduced) {
     target.setSize(pixelWidth,Math.round(h*ratio));flowUniforms.uAspect.value=vw/vh;flowUniforms.uViewport.value.set(vw,vh);
     updatePanel();host.dataset.flowScope='viewport';host.dataset.sceneSize=`${target.width}x${target.height}`;
     host.dataset.pixelRatio=String(ratio);host.dataset.antialias=`MSAA ${target.samples}x + edge filter`;
-    anchor.set(mobile ? .12 : 1.35, mobile ? (w < 380 ? -1 : -1.25) : .05, 0);group.position.copy(anchor);
+    anchor.set(mobile ? .12 : 1.22, mobile ? (w < 380 ? -.95 : -.82) : .12, 0);group.position.copy(anchor);
     group.scale.setScalar(mobile ? (w < 380 ? .52 : .58) : .92);
     shadow.position.set(mobile ? .12 : 1.35, mobile ? -2.65 : -2, -1); dirty = sceneDirty = true; wake();
   }
@@ -319,6 +364,18 @@ export function createSculpture(host, reduced) {
   document.addEventListener('pointermove', event => {
     if (event.isPrimary === false || paused || scrolling) return;
     if (dragging && Math.hypot(event.clientX-startX,event.clientY-startY)>8) moved=true;
+    if(dragging&&importedRoot&&(event.pointerType!=='touch'||touchAxis==='horizontal')){
+      const dx=event.clientX-dragLastX,dy=event.clientY-dragLastY;
+      if(Math.abs(dx)+Math.abs(dy)>0){
+        const gain=event.pointerType==='touch'?.004:.0045;
+        dragTargetY=THREE.MathUtils.clamp(dragTargetY+dx*gain,-1.2,1.2);
+        dragTargetX=THREE.MathUtils.clamp(dragTargetX+dy*gain,-.65,.65);
+        dragVelocityY=dragVelocityY*.65+dx*gain*.35;
+        dragVelocityX=dragVelocityX*.65+dy*gain*.35;
+        moved=true;dirty=sceneDirty=true;wake();
+      }
+      dragLastX=event.clientX;dragLastY=event.clientY;
+    }
     if (event.pointerType==='touch'&&(!dragging||touchAxis!=='horizontal'))return;
     const rect=pointerBounds??=host.getBoundingClientRect(),received=performance.now(),now=received/1000;
     const samples=event.getCoalescedEvents?.(),packet=samples?.length?samples:[event];
@@ -344,7 +401,7 @@ export function createSculpture(host, reduced) {
     pointerEvent={received};host.dataset.flow='flowing';dirty=true;wake();
   }, {passive:true});
   document.documentElement.addEventListener('pointerleave', () => { inside=false;liquid.leave();body.leave();dragging=false;pointerBounds=null;pointerEvent=null;host.dataset.flow='settling';dirty=true;wake(); });
-  document.addEventListener('pointerdown', event => { if(event.isPrimary===false)return;dragging = true; moved = false; startX = event.clientX; startY = event.clientY;pointerBounds=null;if(event.pointerType==='touch'){touchAxis='pending';inside=false;liquid.leave();body.leave();} },{passive:true});
+  document.addEventListener('pointerdown', event => { if(event.isPrimary===false)return;const rect=host.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;dragging = true; moved = false; dragVelocityX=0; dragVelocityY=0; startX = event.clientX; startY = event.clientY; dragLastX=event.clientX; dragLastY=event.clientY;pointerBounds=null;if(event.pointerType==='touch'){touchAxis='pending';inside=false;liquid.leave();body.leave();} },{passive:true});
   document.addEventListener('pointerup', event => {if(event.isPrimary===false)return;dragging=false;if(event.pointerType==='touch'){touchAxis='pending';inside=false;liquid.leave();body.leave();}},{passive:true});
   document.addEventListener('pointercancel', event => {if(event.isPrimary===false)return;dragging=false;touchAxis='pending';moved=true;inside=false;liquid.leave();body.leave();pointerEvent=null;},{passive:true});
   addEventListener('scroll',()=>{
@@ -368,7 +425,7 @@ export function createSculpture(host, reduced) {
     {name:'Celadon', top:0x8eb5a9, bottom:0xd9b47d},
     {name:'Rose metal', top:0x9a7190, bottom:0xe29a88}
   ];
-  function swapColor() { color = (color + 1) % palettes.length; const p = palettes[color]; geometry.userData.setSurfacePalette(p.top,p.bottom); host.dataset.color = p.name; host.setAttribute('aria-label', `Interactive procedurally generated continuous triangular twisted surface, ${p.name}. Move to stir; click or press Space to change material.`); dirty = sceneDirty = true; wake(); }
+  function swapColor() { color = (color + 1) % palettes.length; const p = palettes[color]; if(importedMaterials.length) importedMaterials.forEach(material=>material.color?.setHex(p.top)); else geometry.userData.setSurfacePalette(p.top,p.bottom); host.dataset.color = p.name; host.setAttribute('aria-label', `Interactive Sketchfab Abstract Sculptural Form, ${p.name}. Move to stir; click or press Space to change material.`); dirty = sceneDirty = true; wake(); }
   host.addEventListener('click', () => { if (!moved) swapColor(); });
   host.addEventListener('keydown', event => { if (event.code === 'Space' || event.key === ' ' || event.key === 'Enter') { event.preventDefault(); swapColor(); } });
   const toggle = document.querySelector('.motion-toggle');
@@ -388,6 +445,25 @@ export function createSculpture(host, reduced) {
     const measureGpu=gpuTimer&&!gpuQuery&&now-lastGpuSample>=.45;
     if(measureGpu){lastGpuSample=now;gpuQuery=gl.createQuery();gl.beginQuery(gpuTimer.TIME_ELAPSED_EXT,gpuQuery);}
     const field=liquid.advance(dt,now),pose=body.advance(dt,now);animating=!paused&&(field.active||pose.active);
+    if(importedRoot){
+      if(!dragging&&!inside&&!paused&&!reduced.matches){
+        dragTargetY+=dt*.12;
+        if(dragTargetY>Math.PI)dragTargetY-=Math.PI*2;
+        dirty=sceneDirty=true;wake();
+      }
+      const moving=Math.abs(dragVelocityX)+Math.abs(dragVelocityY)>.00001;
+      if(!dragging&&moving){
+        dragTargetX=THREE.MathUtils.clamp(dragTargetX+dragVelocityX,-.65,.65);
+        dragTargetY=THREE.MathUtils.clamp(dragTargetY+dragVelocityY,-1.2,1.2);
+        const damping=Math.exp(-dt*7);
+        dragVelocityX*=damping;dragVelocityY*=damping;
+        dirty=sceneDirty=true;wake();
+      }
+      const ease=1-Math.exp(-dt*18);
+      importedRoot.rotation.x=THREE.MathUtils.lerp(importedRoot.rotation.x,dragTargetX,ease);
+      importedRoot.rotation.y=THREE.MathUtils.lerp(importedRoot.rotation.y,dragTargetY,ease);
+      importedRoot.rotation.z=.02;
+    }
     flowUniforms.uActive.value=!paused&&field.active?1:0;
     if(group.position.x!==anchor.x+pose.x||group.position.y!==anchor.y+pose.y||group.rotation.x!==pose.rx||group.rotation.y!==pose.ry){
       group.position.set(anchor.x+pose.x,anchor.y+pose.y,anchor.z);group.rotation.set(pose.rx,pose.ry,0);sceneDirty=true;

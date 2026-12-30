@@ -1,0 +1,9 @@
+Sketchfab model attribution
+
+Abstract Sculptural Form
+Creator: Trace of Humanity (@trace-of-humanity)
+Source: https://sketchfab.com/3d-models/abstract-sculptural-form-d334b434ff6e474cabd0404f0729c49a
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+The model is distributed as an editable GLB mesh and is recolored for this portfolio homepage.
