@@ -12,6 +12,22 @@
 @media(max-width:380px){.nav{padding:0 5%;gap:8px}.nav .wordmark{font-size:13px;gap:6px}.brand-star{font-size:20px}.nav nav{gap:11px;font-size:10px}.nav-contact{padding:11px 12px;gap:9px}.nav-contact span{font-size:16px}.hero h1{font-size:18.5vw}.hero-copy{font-size:10px}.hero-title>.eyebrow{font-size:8px}.hero-title{top:14%}}
 @media(max-width:380px){.hero{min-height:620px}.hero-title{top:13%}.hero-side{top:59%;height:130px}}
 /* Pointer tracking stays on the compositor; touch panning keeps native momentum. */
+.making-notes{padding-top:24px;padding-bottom:118px;background:var(--paper)}
+.notes-intro{display:grid;grid-template-columns:1.35fr .65fr;gap:12%;align-items:end;border-top:1px solid var(--line);padding-top:35px}
+.notes-intro .eyebrow{color:#756282;margin-bottom:24px}
+.notes-intro h2{font-size:clamp(38px,4.8vw,72px);line-height:1.04;font-weight:400;letter-spacing:-3px}
+.notes-intro>p{max-width:34ch;font-size:14px;line-height:1.9;color:#68656f}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:56px;border:1px solid var(--line)}
+.note-card{min-height:300px;padding:28px 28px 30px;background:var(--paper);display:flex;flex-direction:column;align-items:flex-start}
+.note-index{font-size:10px;letter-spacing:1.5px;color:#fa684c}
+.note-card h3{font-size:25px;line-height:1.15;font-weight:400;letter-spacing:-.7px;margin-top:43px;max-width:12ch}
+.note-card p{font-size:13px;line-height:1.8;color:#68656f;margin-top:18px;max-width:34ch}
+.note-card a{font-size:11px;letter-spacing:.1px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-top:auto;display:inline-flex;align-items:center;gap:12px}
+.note-card a span{font-size:17px;line-height:1}
+.note-card:hover{background:#eeecf3}
+.note-card:hover .note-index{color:#756282}
+@media(max-width:1000px){.notes-intro{gap:7%}.notes-grid{margin-top:42px}.note-card{padding:24px}.note-card h3{font-size:21px;margin-top:34px}}
+@media(max-width:650px){.making-notes{padding-top:5px;padding-bottom:70px}.notes-intro{display:block;padding-top:26px}.notes-intro .eyebrow{margin-bottom:18px;font-size:9px}.notes-intro h2{font-size:34px;letter-spacing:-1.5px}.notes-intro>p{font-size:12px;margin-top:25px;max-width:34ch}.notes-grid{display:block;margin-top:34px;border:0;background:transparent}.note-card{min-height:0;padding:25px 0 27px;border-top:1px solid var(--line)}.note-card:last-child{border-bottom:1px solid var(--line)}.note-card h3{font-size:24px;margin-top:30px;max-width:none}.note-card p{font-size:12px;max-width:none;margin-top:14px}.note-card a{margin-top:22px}}
 .sculpture-canvas{position:fixed;inset:0;z-index:3;pointer-events:none;display:block}
 .home-flow-ready .nav{background:transparent}
 .home-flow-ready .hero{background:transparent}

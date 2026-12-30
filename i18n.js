@@ -80,7 +80,31 @@
     'Project context': { zh: '项目背景', de: 'Projektkontext', fr: 'Contexte du projet' },
     'Original project videos': { zh: '原始项目视频', de: 'Originale Projektvideos', fr: 'Vidéos originales du projet' },
     'Close image preview': { zh: '关闭图片预览', de: 'Bildvorschau schließen', fr: 'Fermer l’aperçu de l’image' },
-    'Interactive procedurally generated continuous triangular twisted surface. Move to stir; click or press Space to change material.': { zh: '可交互的程序化连续三角扭转曲面。移动以搅动，点击或按空格切换材质。', de: 'Interaktive prozedural erzeugte, kontinuierlich verdrehte Dreiecksfläche. Bewegen zum Verformen, klicken oder Leertaste für den Materialwechsel.', fr: 'Surface triangulaire torsadée continue, générée de manière procédurale. Bougez pour l’agiter, cliquez ou appuyez sur Espace pour changer de matière.' }
+    'Interactive procedurally generated continuous triangular twisted surface. Move to stir; click or press Space to change material.': { zh: '可交互的程序化连续三角扭转曲面。移动以搅动，点击或按空格切换材质。', de: 'Interaktive prozedural erzeugte, kontinuierlich verdrehte Dreiecksfläche. Bewegen zum Verformen, klicken oder Leertaste für den Materialwechsel.', fr: 'Surface triangulaire torsadée continue, générée de manière procédurale. Bougez pour l’agiter, cliquez ou appuyez sur Espace pour changer de matière.' },
+    'MAKING NOTES': { zh: '制作笔记', de: 'MAKING NOTES', fr: 'NOTES DE FABRICATION' },
+    'Start with an observation.': { zh: '从观察开始。', de: 'Mit einer Beobachtung beginnen.', fr: 'Commencer par une observation.' },
+    'Then make the image respond.': { zh: '再让画面回应。', de: 'Dann das Bild reagieren lassen.', fr: 'Puis faire réagir l’image.' },
+    'Small notes from the way I build technical-art work. I look for the moment a system becomes something a player can feel.': { zh: '这是我制作技术美术作品时留下的小笔记。我关注系统变成玩家可以感受到的体验的那个瞬间。', de: 'Kleine Notizen aus meiner Arbeit an Technical-Art-Projekten. Ich suche den Moment, in dem ein System spürbar wird.', fr: 'Quelques notes sur ma manière de créer des travaux d’art technique. Je cherche le moment où un système devient sensible pour le joueur.' },
+    '01 / OBSERVE': { zh: '01 / 观察', de: '01 / BEOBACHTEN', fr: '01 / OBSERVER' },
+    'Find the feedback first.': { zh: '先找到反馈。', de: 'Zuerst das Feedback finden.', fr: 'Trouver d’abord le retour.' },
+    'Four Seasons began with one question. How can grass, water and snow remember the same contact in different ways?': { zh: '四季场景从一个问题开始。草、水和雪如何以不同方式记住同一次触碰？', de: 'Four Seasons begann mit einer Frage. Wie können Gras, Wasser und Schnee denselben Kontakt unterschiedlich speichern?', fr: 'Four Seasons est né d’une question. Comment l’herbe, l’eau et la neige peuvent-elles mémoriser le même contact de façons différentes ?' },
+    'Open the surface study': { zh: '打开表面研究', de: 'Oberflächenstudie öffnen', fr: 'Ouvrir l’étude de surface' },
+    '02 / TUNE': { zh: '02 / 调整', de: '02 / ABSTIMMEN', fr: '02 / AJUSTER' },
+    'Let parameters carry the mood.': { zh: '让参数承载氛围。', de: 'Parameter tragen die Stimmung.', fr: 'Laisser les paramètres porter l’ambiance.' },
+    'Weather, waterlines and material response stay readable when the values are treated as visual decisions, not hidden settings.': { zh: '当数值被当作视觉决定，而不是隐藏设置时，天气、水线和材质反馈会更清晰。', de: 'Wetter, Wasserlinien und Materialreaktionen bleiben lesbar, wenn Werte als visuelle Entscheidungen behandelt werden.', fr: 'La météo, les lignes d’eau et les réactions des matériaux restent lisibles quand les valeurs deviennent des choix visuels.' },
+    'See the changing atmosphere': { zh: '查看变化中的氛围', de: 'Die wechselnde Atmosphäre ansehen', fr: 'Voir l’atmosphère changeante' },
+    '03 / INTEGRATE': { zh: '03 / 整合', de: '03 / INTEGRIEREN', fr: '03 / INTÉGRER' },
+    'Keep the tool inside the experience.': { zh: '让工具留在体验里。', de: 'Das Werkzeug in der Erfahrung halten.', fr: 'Garder l’outil dans l’expérience.' },
+    'A shader, a control and a performance check matter most when they help the player understand what the world is doing.': { zh: 'Shader、控制项和性能检查，只有在帮助玩家理解世界正在发生什么时才最有价值。', de: 'Shader, Steuerung und Performance-Check sind am wertvollsten, wenn sie verständlich machen, was in der Welt passiert.', fr: 'Un shader, un contrôle et une vérification de performance comptent surtout lorsqu’ils aident le joueur à comprendre le monde.' },
+    'Browse the real-time studies': { zh: '浏览实时研究', de: 'Echtzeitstudien ansehen', fr: 'Parcourir les études temps réel' },
+    'MAKING NOTE / PARAMETER STUDY': { zh: '制作笔记 / 参数研究', de: 'MAKING NOTE / PARAMETERSTUDIE', fr: 'NOTE DE FABRICATION / ÉTUDE DE PARAMÈTRES' },
+    'Tune the surface.': { zh: '调整表面。', de: 'Die Oberfläche abstimmen.', fr: 'Ajuster la surface.' },
+    'Keep the response legible.': { zh: '让反馈保持清晰。', de: 'Die Reaktion lesbar halten.', fr: 'Garder la réponse lisible.' },
+    'These controls turn the effect language into a small visual study. The scene stays simple so the relationship between a value and a visible response remains clear.': { zh: '这些控制项把效果语言变成一项小型视觉研究。场景保持简单，让数值与可见反馈之间的关系清晰可见。', de: 'Diese Steuerungen machen aus der Effektsprache eine kleine visuelle Studie. Die Szene bleibt einfach, damit der Zusammenhang zwischen Wert und sichtbarer Reaktion klar bleibt.', fr: 'Ces contrôles transforment le langage des effets en une petite étude visuelle. La scène reste simple pour garder le lien entre valeur et réponse visible.' },
+    'Waterline': { zh: '水线', de: 'Wasserlinie', fr: 'Ligne d’eau' },
+    'Ripple memory': { zh: '涟漪记忆', de: 'Wellengedächtnis', fr: 'Mémoire des ondulations' },
+    'Snow trace': { zh: '雪地痕迹', de: 'Schneespur', fr: 'Trace dans la neige' },
+    'The same contact source can leave a quick ripple, a soft bend or a lasting trace. I tune the timing and the material together.': { zh: '同一个触点可以留下短暂涟漪、柔软弯折或持久痕迹。我会一起调整时间和材质。', de: 'Dieselbe Kontaktquelle kann eine schnelle Welle, eine weiche Biegung oder eine bleibende Spur hinterlassen. Zeit und Material stimme ich gemeinsam ab.', fr: 'La même source de contact peut laisser une ondulation rapide, une courbure douce ou une trace durable. J’ajuste le temps et le matériau ensemble.' }
   };
 
   const originals = new WeakMap();
