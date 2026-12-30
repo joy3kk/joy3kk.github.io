@@ -107,7 +107,7 @@ export function makeTwistedSculptureGeometry(segments = 96, sides = 48) {
     geometry.attributes.color.needsUpdate = true;
   };
   geometry.userData.setSurfacePalette = setSurfacePalette;
-  setSurfacePalette(0x68739e, 0xe4a07f);
+  setSurfacePalette(0xaeb9dc, 0xf2b6a3);
   return geometry;
 }
 
@@ -240,7 +240,7 @@ export function createSculpture(host, reduced) {
   scene.environment = env.texture; pmrem.dispose(); room.traverse(object => { object.geometry?.dispose(); object.material?.dispose(); });
   const group = new THREE.Group(); scene.add(group);
   const geometry=makeTwistedSculptureGeometry();
-  const pearl=new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,metalness:.72,roughness:.2,clearcoat:.45,clearcoatRoughness:.16,envMapIntensity:1.15,side:THREE.DoubleSide});
+  const pearl=new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,metalness:.56,roughness:.25,clearcoat:.42,clearcoatRoughness:.18,envMapIntensity:1.08,side:THREE.DoubleSide});
   // Keep the procedural surface as a fallback while the downloaded Sketchfab mesh loads.
   const ribbon = new THREE.Mesh(geometry, pearl); ribbon.rotation.set(.08, -.34, -.03); group.add(ribbon);
   let importedMaterials=[];
@@ -258,14 +258,14 @@ export function createSculpture(host, reduced) {
         material.envMapIntensity=1.15;
         material.color.set(0xffffff);
         material.vertexColors=true;
-        material.metalness=.68;
-        material.roughness=.22;
+        material.metalness=.52;
+        material.roughness=.26;
         materials.push(material);
       });
       const position=part.geometry.getAttribute('position');
       if(position){
         const colors=new Float32Array(position.count*3);
-        const top=new THREE.Color(0x7d86b6),middle=new THREE.Color(0xd9d6e5),bottom=new THREE.Color(0xe6a078),color=new THREE.Color();
+        const top=new THREE.Color(0xaeb9dc),middle=new THREE.Color(0xf0edf5),bottom=new THREE.Color(0xf3b3a5),color=new THREE.Color();
         for(let i=0;i<position.count;i++){
           const y=THREE.MathUtils.clamp((position.getY(i)+1)*.5,0,1);
           if(y<.5)color.copy(bottom).lerp(middle,y*2);
@@ -293,9 +293,9 @@ export function createSculpture(host, reduced) {
   gradient.addColorStop(0, 'rgba(65,47,82,.18)'); gradient.addColorStop(1, 'rgba(65,47,82,0)'); context.fillStyle = gradient; context.fillRect(0, 0, 128, 128);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 1), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas), transparent:true, depthWrite:false}));
   shadow.position.set(1.35, -2, -1); scene.add(shadow);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x9c8da6, 1.5));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb5afc2, 1.7));
   const key = new THREE.DirectionalLight(0xfff7ed, 3); key.position.set(-3, 5, 5); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xb4bdff, 1.5); fill.position.set(3, -1, 3); scene.add(fill);
+  const fill = new THREE.DirectionalLight(0xcad3ff, 1.65); fill.position.set(3, -1, 3); scene.add(fill);
   const target = new THREE.WebGLRenderTarget(1, 1, {type:renderer.extensions.has('EXT_color_buffer_float') ? THREE.HalfFloatType : THREE.UnsignedByteType, depthBuffer:true});
   target.samples=Math.min(coarse.matches?2:4,renderer.capabilities.maxSamples);
   const liquid=createScreenWater(renderer),body=createSculptureBody(),crop=new THREE.Vector2(0,1);
@@ -421,7 +421,7 @@ export function createSculpture(host, reduced) {
     else{previous=performance.now()/1000;dirty=true;wake();}
   });
   const palettes = [
-    {name:'Blue ember', top:0x68739e, bottom:0xe4a07f},
+    {name:'Blue ember', top:0xaeb9dc, bottom:0xf2b6a3},
     {name:'Celadon', top:0x8eb5a9, bottom:0xd9b47d},
     {name:'Rose metal', top:0x9a7190, bottom:0xe29a88}
   ];

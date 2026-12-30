@@ -88,7 +88,7 @@
     '01 / OBSERVE': { zh: '01 / 观察', de: '01 / BEOBACHTEN', fr: '01 / OBSERVER' },
     'Find the feedback first.': { zh: '先找到反馈。', de: 'Zuerst das Feedback finden.', fr: 'Trouver d’abord le retour.' },
     'Four Seasons began with one question. How can grass, water and snow remember the same contact in different ways?': { zh: '四季场景从一个问题开始。草、水和雪如何以不同方式记住同一次触碰？', de: 'Four Seasons begann mit einer Frage. Wie können Gras, Wasser und Schnee denselben Kontakt unterschiedlich speichern?', fr: 'Four Seasons est né d’une question. Comment l’herbe, l’eau et la neige peuvent-elles mémoriser le même contact de façons différentes ?' },
-    'Open the surface study': { zh: '打开表面研究', de: 'Oberflächenstudie öffnen', fr: 'Ouvrir l’étude de surface' },
+    'See the contact traces': { zh: '查看触点痕迹', de: 'Kontaktspuren ansehen', fr: 'Voir les traces de contact' },
     '02 / TUNE': { zh: '02 / 调整', de: '02 / ABSTIMMEN', fr: '02 / AJUSTER' },
     'Let parameters carry the mood.': { zh: '让参数承载氛围。', de: 'Parameter tragen die Stimmung.', fr: 'Laisser les paramètres porter l’ambiance.' },
     'Weather, waterlines and material response stay readable when the values are treated as visual decisions, not hidden settings.': { zh: '当数值被当作视觉决定，而不是隐藏设置时，天气、水线和材质反馈会更清晰。', de: 'Wetter, Wasserlinien und Materialreaktionen bleiben lesbar, wenn Werte als visuelle Entscheidungen behandelt werden.', fr: 'La météo, les lignes d’eau et les réactions des matériaux restent lisibles quand les valeurs deviennent des choix visuels.' },
@@ -97,14 +97,6 @@
     'Keep the tool inside the experience.': { zh: '让工具留在体验里。', de: 'Das Werkzeug in der Erfahrung halten.', fr: 'Garder l’outil dans l’expérience.' },
     'A shader, a control and a performance check matter most when they help the player understand what the world is doing.': { zh: 'Shader、控制项和性能检查，只有在帮助玩家理解世界正在发生什么时才最有价值。', de: 'Shader, Steuerung und Performance-Check sind am wertvollsten, wenn sie verständlich machen, was in der Welt passiert.', fr: 'Un shader, un contrôle et une vérification de performance comptent surtout lorsqu’ils aident le joueur à comprendre le monde.' },
     'Browse the real-time studies': { zh: '浏览实时研究', de: 'Echtzeitstudien ansehen', fr: 'Parcourir les études temps réel' },
-    'MAKING NOTE / PARAMETER STUDY': { zh: '制作笔记 / 参数研究', de: 'MAKING NOTE / PARAMETERSTUDIE', fr: 'NOTE DE FABRICATION / ÉTUDE DE PARAMÈTRES' },
-    'Tune the surface.': { zh: '调整表面。', de: 'Die Oberfläche abstimmen.', fr: 'Ajuster la surface.' },
-    'Keep the response legible.': { zh: '让反馈保持清晰。', de: 'Die Reaktion lesbar halten.', fr: 'Garder la réponse lisible.' },
-    'These controls turn the effect language into a small visual study. The scene stays simple so the relationship between a value and a visible response remains clear.': { zh: '这些控制项把效果语言变成一项小型视觉研究。场景保持简单，让数值与可见反馈之间的关系清晰可见。', de: 'Diese Steuerungen machen aus der Effektsprache eine kleine visuelle Studie. Die Szene bleibt einfach, damit der Zusammenhang zwischen Wert und sichtbarer Reaktion klar bleibt.', fr: 'Ces contrôles transforment le langage des effets en une petite étude visuelle. La scène reste simple pour garder le lien entre valeur et réponse visible.' },
-    'Waterline': { zh: '水线', de: 'Wasserlinie', fr: 'Ligne d’eau' },
-    'Ripple memory': { zh: '涟漪记忆', de: 'Wellengedächtnis', fr: 'Mémoire des ondulations' },
-    'Snow trace': { zh: '雪地痕迹', de: 'Schneespur', fr: 'Trace dans la neige' },
-    'The same contact source can leave a quick ripple, a soft bend or a lasting trace. I tune the timing and the material together.': { zh: '同一个触点可以留下短暂涟漪、柔软弯折或持久痕迹。我会一起调整时间和材质。', de: 'Dieselbe Kontaktquelle kann eine schnelle Welle, eine weiche Biegung oder eine bleibende Spur hinterlassen. Zeit und Material stimme ich gemeinsam ab.', fr: 'La même source de contact peut laisser une ondulation rapide, une courbure douce ou une trace durable. J’ajuste le temps et le matériau ensemble.' }
   };
 
   const originals = new WeakMap();

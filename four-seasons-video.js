@@ -31,24 +31,6 @@ const tabs=[...document.querySelectorAll('[data-season]')];
 const panel=document.querySelector('#season-panel');
 const image=document.querySelector('#season-image');
 const zoom=panel.querySelector('[data-zoom]');
-const parameterLab=document.querySelector('#parameters');
-const parameterPreview=document.querySelector('#parameter-preview');
-const parameterInputs=[...document.querySelectorAll('[data-parameter]')];
-const parameterReadout=document.querySelector('#parameter-readout');
-const parameterValues={};
-function updateParameterStudy(){
-  if(!parameterPreview||!parameterInputs.length)return;
-  parameterInputs.forEach(input=>{
-    const value=Number(input.value);
-    parameterValues[input.dataset.parameter]=value;
-    const output=document.querySelector(`#${input.id.replace('-control','-value')}`);
-    if(output)output.value=`${value}%`,output.textContent=`${value}%`;
-  });
-  parameterPreview.style.setProperty('--waterline',`${parameterValues.waterline}%`);
-  parameterPreview.style.setProperty('--ripple-alpha',(parameterValues.ripple/100).toFixed(2));
-  parameterPreview.style.setProperty('--snow-alpha',(parameterValues.snow/100).toFixed(2));
-  if(parameterReadout)parameterReadout.textContent=`${(parameterPreview.dataset.season||'summer').toUpperCase()} · ${parameterValues.waterline} / ${parameterValues.ripple} / ${parameterValues.snow}`;
-}
 function selectSeason(button){
   const key=button.dataset.season,season=seasons[key];
   tabs.forEach(tab=>{const selected=tab===button;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;});
@@ -57,9 +39,6 @@ function selectSeason(button){
   document.querySelector('#season-name').textContent=season.name;
   document.querySelector('#season-description').textContent=season.description;
   panel.setAttribute('aria-labelledby',button.id);
-  if(parameterLab)parameterLab.dataset.season=key;
-  if(parameterPreview)parameterPreview.dataset.season=key;
-  updateParameterStudy();
 }
 tabs.forEach((button,index)=>{
   button.addEventListener('click',()=>selectSeason(button));
@@ -73,5 +52,3 @@ tabs.forEach((button,index)=>{
     event.preventDefault();selectSeason(tabs[next]);tabs[next].focus();
   });
 });
-parameterInputs.forEach(input=>input.addEventListener('input',updateParameterStudy));
-updateParameterStudy();
