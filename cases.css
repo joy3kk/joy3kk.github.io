@@ -15,3 +15,6 @@
 .spike-case #lightbox-image:is([src$="spike-spawn.webp"],[src$="spike-outline.webp"]){width:min(80vw,1280px);height:auto}
 
 .media-status{padding:12px 20px;font-size:11px;line-height:1.6;color:inherit}.media-status[hidden]{display:none}
+
+/* Narrow viewport containment for project-art headings. */
+@media(max-width:650px){.art-heading h1{white-space:normal;max-width:100%;overflow-wrap:anywhere}}

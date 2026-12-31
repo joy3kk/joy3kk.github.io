@@ -4,6 +4,8 @@
   --site-line: rgba(32, 32, 37, .19);
   --site-gutter: 5.4%;
   --site-nav-height: 94px;
+  --signature-coral: #fa684c;
+  --signature-lilac: #756282;
 }
 
 .site-nav.nav {
@@ -178,4 +180,17 @@
   .site-footer-links > span:first-child { width: 100%; padding: 5px 0; }
   .case-page .case-chapters { justify-content: safe center; gap: 19px; font-size: 11px; }
   .case-page:not(.expedition) main > section[id] { scroll-margin-top: 49px; }
+}
+
+/* The coral point and lilac orbit form a quiet signature across project sections. */
+.section-label { position: relative; }
+.section-label::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 9px 2px 0;
+  border-radius: 50%;
+  background: var(--signature-coral);
+  box-shadow: 0 0 0 4px #fa684c17;
 }
