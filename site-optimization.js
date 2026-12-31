@@ -137,13 +137,7 @@ function addFocusSection() {
 
 function updateHomeCopy() {
   if (!document.body.classList.contains('home')) return;
-  const caption = document.querySelector('.nav-caption');
-  if (caption && /GAMES|REAL-TIME VISUALS|INTERACTION/.test(caption.textContent)) {
-    caption.textContent = 'UNITY TECHNICAL ART · REAL-TIME RENDERING · SHADERS · TOOLS';
-  }
-  const kicker = document.querySelector('.hero-title .eyebrow');
-  if (kicker && /CREATIVE EXPLORATIONS/.test(kicker.textContent)) kicker.textContent = 'LIN ZHUONA / UNITY TECHNICAL ART';
-  const copy = document.querySelector('.hero-copy');
+const copy = document.querySelector('.hero-copy');
   if (copy && /Turning ideas into experiences/.test(copy.textContent)) {
     copy.innerHTML = 'Building real-time worlds with shaders, tools<br>and playable systems.';
   }

@@ -429,8 +429,8 @@ export function createSculpture(host, reduced) {
   host.addEventListener('click', () => { if (!moved) swapColor(); });
   host.addEventListener('keydown', event => { if (event.code === 'Space' || event.key === ' ' || event.key === 'Enter') { event.preventDefault(); swapColor(); } });
   const toggle = document.querySelector('.motion-toggle');
-  function updateToggle() {toggle.textContent=paused?'▶ Resume motion':'Ⅱ Pause motion';toggle.setAttribute('aria-pressed',String(paused));document.body.classList.toggle('motion-paused',paused);clearMotion();pointerEvent=null;dirty=true;wake();}
-  toggle.addEventListener('click', () => { paused = !paused; updateToggle(); }); updateToggle();
+  function updateToggle() {if(toggle){toggle.textContent=paused?'▶ Resume motion':'Ⅱ Pause motion';toggle.setAttribute('aria-pressed',String(paused));}document.body.classList.toggle('motion-paused',paused);clearMotion();pointerEvent=null;dirty=true;wake();}
+  if(toggle) toggle.addEventListener('click', () => { paused = !paused; updateToggle(); }); updateToggle();
   reduced.addEventListener('change', () => { paused = reduced.matches; updateToggle(); });
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; clearMotion(); dirty = true; if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; host.dataset.renderState = 'hidden'; } });
   new IntersectionObserver(entries => { inView = entries[0].isIntersecting; dirty = true;body.leave();wake(); }).observe(host);

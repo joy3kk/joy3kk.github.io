@@ -238,6 +238,11 @@
     document.documentElement.lang = language;
     document.documentElement.dataset.language = language;
     document.querySelectorAll('body *:not(script):not(style):not(option)').forEach((element) => {
+      const localizedAncestor = element.closest('[data-portfolio-localized]');
+      if (localizedAncestor) {
+        if (localizedAncestor === element) translateAttributes(element, language);
+        return;
+      }
       translateAttributes(element, language);
       element.childNodes.forEach((node) => {
         if (node.nodeType === Node.TEXT_NODE) replaceTextNode(node, language);
@@ -246,6 +251,7 @@
     const selector = document.querySelector('[data-language-select]');
     if (selector) selector.value = language;
     document.title = textFor(originalPageTitle, language) || originalPageTitle;
+    window.dispatchEvent(new CustomEvent('portfolio-language-change', { detail: { language } }));
   };
 
   const addPicker = () => {
