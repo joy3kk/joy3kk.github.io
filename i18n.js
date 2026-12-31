@@ -330,6 +330,30 @@
     return entry?.[language] || key;
   };
 
+  const richTranslations = {
+    'about-headline': {
+      en: 'Sometimes an image, <br>sometimes a <span class="serif">“what if” </span>is the beginning. ',
+      zh: '有时是一张图像，<br>有时一句<span class="serif">“如果呢”</span>就是开始。',
+      de: 'Manchmal beginnt es mit einem Bild,<br>manchmal mit der Frage <span class="serif">„Was wäre, wenn?“</span> — und damit beginnt die Arbeit.',
+      fr: 'Parfois, une image,<br>parfois la question <span class="serif">« et si ? »</span> — c’est là que tout commence.'
+    },
+    'footer-title': {
+      en: 'Keep curiosity <em>moving. </em><span>↗</span>',
+      zh: '保持好奇，<em>继续创作。</em><span>↗</span>',
+      de: 'Neugierig bleiben. <em>Weiter machen.</em><span>↗</span>',
+      fr: 'Faire avancer <em>la curiosité.</em><span>↗</span>'
+    }
+  };
+
+  const originalRichContent = new WeakMap();
+  const translateRichContent = (element, language) => {
+    const key = element.dataset.i18nHtml;
+    const translations = richTranslations[key];
+    if (!translations) return;
+    if (!originalRichContent.has(element)) originalRichContent.set(element, element.innerHTML);
+    element.innerHTML = translations[language] || originalRichContent.get(element);
+  };
+
   const replaceTextNode = (node, language) => {
     if (!originals.has(node)) originals.set(node, node.nodeValue || '');
     const original = originals.get(node);
@@ -356,6 +380,7 @@
   const translatePage = (language) => {
     document.documentElement.lang = language;
     document.documentElement.dataset.language = language;
+    document.querySelectorAll('[data-i18n-html]').forEach((element) => translateRichContent(element, language));
     document.querySelectorAll('body *:not(script):not(style):not(option)').forEach((element) => {
       const localizedAncestor = element.closest('[data-portfolio-localized]');
       if (localizedAncestor) {
