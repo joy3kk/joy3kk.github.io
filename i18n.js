@@ -46,6 +46,8 @@
     'View Oh No My Painting case study': { zh: '查看 Oh No My Painting 案例', de: 'Fallstudie Oh No My Painting ansehen', fr: 'Voir l’étude de cas Oh No My Painting' },
     'View SpikeBall case study': { zh: '查看 SpikeBall 案例', de: 'Fallstudie SpikeBall ansehen', fr: 'Voir l’étude de cas SpikeBall' },
     'View Last Ember case study': { zh: '查看 Last Ember 案例', de: 'Fallstudie Last Ember ansehen', fr: 'Voir l’étude de cas Last Ember' },
+    'View Pig Escape case study': { zh: '查看 Pig Escape 案例', de: 'Fallstudie Pig Escape ansehen', fr: 'Voir l’étude de cas Pig Escape' },
+    'View Four Seasons Observatory': { zh: '查看四时观测站', de: 'Four Seasons Observatory ansehen', fr: 'Voir Four Seasons Observatory' },
     'View Cold Bay case study': { zh: '查看 Cold Bay 案例', de: 'Fallstudie Cold Bay ansehen', fr: 'Voir l’étude de cas Cold Bay' },
     'View Traditional Chinese Study Room modeling case study': { zh: '查看传统中式书房建模案例', de: 'Fallstudie zum traditionellen chinesischen Arbeitszimmer ansehen', fr: 'Voir l’étude de modélisation du bureau chinois traditionnel' },
     'View A Stranger in the Forest': { zh: '查看《森林里的陌生人》', de: 'A Stranger in the Forest ansehen', fr: 'Voir A Stranger in the Forest' },
