@@ -292,7 +292,7 @@ export function createSculpture(host, reduced) {
   const context = shadowCanvas.getContext('2d'), gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
   gradient.addColorStop(0, 'rgba(65,47,82,.18)'); gradient.addColorStop(1, 'rgba(65,47,82,0)'); context.fillStyle = gradient; context.fillRect(0, 0, 128, 128);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 1), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas), transparent:true, depthWrite:false}));
-  shadow.position.set(1.35, -2, -1); scene.add(shadow);
+  shadow.position.set(1.68, -2, -1); scene.add(shadow);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xa7a0b1, 1.55));
   const key = new THREE.DirectionalLight(0xfff7ed, 3); key.position.set(-3, 5, 5); scene.add(key);
   const fill = new THREE.DirectionalLight(0xb8c2ff, 1.55); fill.position.set(3, -1, 3); scene.add(fill);
@@ -351,9 +351,9 @@ export function createSculpture(host, reduced) {
     target.setSize(pixelWidth,Math.round(h*ratio));flowUniforms.uAspect.value=vw/vh;flowUniforms.uViewport.value.set(vw,vh);
     updatePanel();host.dataset.flowScope='viewport';host.dataset.sceneSize=`${target.width}x${target.height}`;
     host.dataset.pixelRatio=String(ratio);host.dataset.antialias=`MSAA ${target.samples}x + edge filter`;
-    anchor.set(mobile ? .12 : 1.22, mobile ? (w < 380 ? -.95 : -.82) : .12, 0);group.position.copy(anchor);
+    anchor.set(mobile ? .12 : 1.55, mobile ? (w < 380 ? -.95 : -.82) : .12, 0);group.position.copy(anchor);
     group.scale.setScalar(mobile ? (w < 380 ? .52 : .58) : .92);
-    shadow.position.set(mobile ? .12 : 1.35, mobile ? -2.65 : -2, -1); dirty = sceneDirty = true; wake();
+    shadow.position.set(mobile ? .12 : 1.68, mobile ? -2.65 : -2, -1); dirty = sceneDirty = true; wake();
   }
   new ResizeObserver(resize).observe(host);addEventListener('resize',resize); resize();
   // Warm the solver before the first visible stroke, then present a zero field.
