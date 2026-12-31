@@ -56,6 +56,16 @@
 
   function setDefaultLanguage() {
     try {
+      const requested = new URLSearchParams(location.search).get('lang');
+      if (requested && copy[requested]) {
+        localStorage.setItem(LANGUAGE_KEY, requested);
+        const select = document.querySelector('[data-language-select]');
+        if (select && select.value !== requested) {
+          select.value = requested;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        return;
+      }
       if (localStorage.getItem(LANGUAGE_KEY)) return;
       localStorage.setItem(LANGUAGE_KEY, 'en');
       const select = document.querySelector('[data-language-select]');
@@ -123,9 +133,9 @@
   }
 
   function extractProjectInfo() {
-    const type = firstMeaningful(['.project-quick-facts div:first-child strong', '.opening-kicker', '.project-topline span:last-child', '.facts dd']);
-    const role = firstMeaningful(['.project-role', '.opening-info dd', '.case-context .large-copy', '.project-lead', '.opening-info p']);
-    const toolLabel = [...document.querySelectorAll('dt, .project-quick-facts span')].find(node => /tool/i.test(node.textContent || ''));
+    const type = firstMeaningful(['.project-quick-facts div:first-child strong', '.brief-facts div:first-child strong', '.opening-kicker', '.project-topline span:last-child', '.facts dd']);
+    const role = firstMeaningful(['.project-role', '.opening-info dd', '.case-context .large-copy', '.project-lead', '.brief-copy > p', '.contribution-copy > p', '.opening-info p']);
+    const toolLabel = [...document.querySelectorAll('dt, .project-quick-facts span, .brief-facts span')].find(node => /tool|made with/i.test(node.textContent || ''));
     const toolsFromLabel = toolLabel?.parentElement?.querySelector('dd, strong')?.textContent?.replace(/\s+/g, ' ').trim() || '';
     const knownTools = ['Unity', 'Unreal Engine', 'Vuforia', 'OpenGL', 'C++', 'Houdini', 'Maya', 'Blender', 'Adobe Animate', 'Android', 'ShaderLab'];
     const toolsFromBody = knownTools.filter(tool => document.body.textContent.includes(tool));
@@ -307,10 +317,12 @@
     viewBar.addEventListener('click', event => { const button = event.target.closest('[data-archive-view]'); if (!button) return; viewBar.querySelectorAll('[data-archive-view]').forEach(node => node.setAttribute('aria-pressed', String(node === button))); sync(); updateArchiveUrl(); });
     toolbar.addEventListener('click', event => { if (event.target.closest('[data-filter]')) setTimeout(sync, 0); });
     toolbar.querySelector('#archive-search')?.addEventListener('input', () => { sync(); updateArchiveUrl(); });
-    const params = new URLSearchParams(location.search); const initialSkill = params.get('skill'); const initialView = params.get('view');
+    const params = new URLSearchParams(location.search); const initialSkill = params.get('skill'); const initialView = params.get('view'); const initialCategory = params.get('category'); const initialQuery = params.get('q');
     if (initialSkill && skillBar.querySelector(`[data-skill-filter="${initialSkill}"]`)) { skillBar.querySelectorAll('[data-skill-filter]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.skillFilter === initialSkill))); }
     if (initialView === 'selected') { viewBar.querySelectorAll('[data-archive-view]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.archiveView === 'selected'))); }
-    function updateArchiveUrl() { const url = new URL(location.href); const skill = skillBar.querySelector('[aria-pressed="true"]')?.dataset.skillFilter; const view = viewBar.querySelector('[aria-pressed="true"]')?.dataset.archiveView; skill && skill !== 'all' ? url.searchParams.set('skill', skill) : url.searchParams.delete('skill'); view === 'selected' ? url.searchParams.set('view', view) : url.searchParams.delete('view'); history.replaceState(null, '', url); }
+    if (initialCategory && toolbar.querySelector(`[data-filter="${initialCategory}"]`)) { toolbar.querySelectorAll('[data-filter]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.filter === initialCategory))); }
+    if (initialQuery && toolbar.querySelector('#archive-search')) toolbar.querySelector('#archive-search').value = initialQuery;
+    function updateArchiveUrl() { const url = new URL(location.href); const skill = skillBar.querySelector('[aria-pressed="true"]')?.dataset.skillFilter; const view = viewBar.querySelector('[aria-pressed="true"]')?.dataset.archiveView; const category = toolbar.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter; const query = toolbar.querySelector('#archive-search')?.value.trim(); skill && skill !== 'all' ? url.searchParams.set('skill', skill) : url.searchParams.delete('skill'); view === 'selected' ? url.searchParams.set('view', view) : url.searchParams.delete('view'); category && category !== 'all' ? url.searchParams.set('category', category) : url.searchParams.delete('category'); query ? url.searchParams.set('q', query) : url.searchParams.delete('q'); history.replaceState(null, '', url); }
     renderLabels(); sync();
     window.addEventListener('portfolio-language-change', renderLabels);
     window.addEventListener('portfolio-language-change', sync);
@@ -339,9 +351,10 @@
     ['en', 'zh', 'de', 'fr'].forEach(language => {
       const selector = `link[rel="alternate"][hreflang="${language}"]`;
       if (document.head.querySelector(selector)) return;
-      const link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = language; link.href = `${location.origin}${location.pathname}`; document.head.append(link);
+      const url = new URL(location.href); url.search = ''; url.hash = ''; url.searchParams.set('lang', language);
+      const link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = language; link.href = url.href; document.head.append(link);
     });
-    if (!document.head.querySelector('link[rel="alternate"][hreflang="x-default"]')) { const link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = 'x-default'; link.href = `${location.origin}${location.pathname}`; document.head.append(link); }
+    if (!document.head.querySelector('link[rel="alternate"][hreflang="x-default"]')) { const url = new URL(location.href); url.search = ''; url.hash = ''; url.searchParams.set('lang', 'en'); const link = document.createElement('link'); link.rel = 'alternate'; link.hreflang = 'x-default'; link.href = url.href; document.head.append(link); }
   }
 
   function applyLocalizedNodes() {
