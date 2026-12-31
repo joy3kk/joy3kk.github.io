@@ -356,7 +356,7 @@ export function createSculpture(host, reduced) {
     target.setSize(pixelWidth,Math.round(h*ratio));flowUniforms.uAspect.value=vw/vh;flowUniforms.uViewport.value.set(vw,vh);
     updatePanel();host.dataset.flowScope='viewport';host.dataset.sceneSize=`${target.width}x${target.height}`;
     host.dataset.pixelRatio=String(ratio);host.dataset.antialias=`MSAA ${target.samples}x + edge filter`;
-    anchor.set(mobile ? .12 : 1.55, mobile ? (w < 380 ? -.95 : -.82) : .12, 0);group.position.copy(anchor);
+    anchor.set(mobile ? .12 : 1.55, mobile ? (w < 380 ? -1.22 : -1.10) : .12, 0);group.position.copy(anchor);
     group.scale.setScalar(mobile ? (w < 380 ? .52 : .58) : .92);
     shadow.position.set(mobile ? .12 : 1.68, mobile ? -2.65 : -2, -1); dirty = sceneDirty = true; wake();
   }
