@@ -1,5 +1,5 @@
 import './site-optimization.js?v=20261227-mobilefix';
-import './portfolio-upgrades.js?v=20270101-p1';
+import './portfolio-upgrades.js?v=da2133a';
 import './notes-polish.js?v=20270101-notes-clean';
 
 const KEY='lin-zhuona-curiosity-v1';

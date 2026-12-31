@@ -49,7 +49,7 @@
     if (document.querySelector('link[data-portfolio-upgrades]')) return;
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = `${ROOT}portfolio-upgrades.css?v=20261231-p0`;
+    link.href = `${ROOT}portfolio-upgrades.css?v=da2133a`;
     link.dataset.portfolioUpgrades = 'true';
     document.head.append(link);
   };
