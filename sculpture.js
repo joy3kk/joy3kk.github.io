@@ -310,7 +310,8 @@ export function createSculpture(host, reduced) {
   const postScene = new THREE.Scene(), postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const postMaterial = new THREE.ShaderMaterial({uniforms:flowUniforms, depthTest:false, depthWrite:false, vertexShader:'varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.,1.);}', fragmentShader:flowFragment});
   postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMaterial));
-  let paused = reduced.matches, visible = true, inView = true, dirty = true, sceneDirty=true, animating = false, previous = 0;
+  let qualityMode = document.documentElement.dataset.performanceMode || 'auto';
+  let paused = reduced.matches || document.documentElement.dataset.motionMode === 'reduced', visible = true, inView = true, dirty = true, sceneDirty=true, animating = false, previous = 0;
   const anchor=new THREE.Vector3();
   let inside=false,color=0;
   let importedRoot=null,dragging=false,moved=false,startX=0,startY=0,dragLastX=0,dragLastY=0,touchAxis='pending';
@@ -339,7 +340,11 @@ export function createSculpture(host, reduced) {
     flowUniforms.uFlowTexel.value.set(1/liquid.width,1/liquid.height);
     flowUniforms.uFlow.value=liquid.texture;
     pointerBounds = null;
-    const ratio=coarse.matches?Math.min(devicePixelRatio,1.5):Math.min(Math.max(devicePixelRatio,1.5),2);
+    const ratio = qualityMode === 'low'
+      ? (coarse.matches ? Math.min(devicePixelRatio, 1) : 1.25)
+      : qualityMode === 'high'
+        ? (coarse.matches ? Math.min(devicePixelRatio, 1.5) : 2)
+        : (coarse.matches ? Math.min(devicePixelRatio, 1.5) : Math.min(Math.max(devicePixelRatio, 1.5), 2));
     const offset=Math.floor(w*(mobile?0:.32));
     renderer.setPixelRatio(ratio);renderer.setSize(vw,vh,false);
     canvasWidth=renderer.domElement.width/ratio;canvasHeight=renderer.domElement.height/ratio;
@@ -432,6 +437,13 @@ export function createSculpture(host, reduced) {
   function updateToggle() {if(toggle){toggle.textContent=paused?'▶ Resume motion':'Ⅱ Pause motion';toggle.setAttribute('aria-pressed',String(paused));}document.body.classList.toggle('motion-paused',paused);clearMotion();pointerEvent=null;dirty=true;wake();}
   if(toggle) toggle.addEventListener('click', () => { paused = !paused; updateToggle(); }); updateToggle();
   reduced.addEventListener('change', () => { paused = reduced.matches; updateToggle(); });
+  document.addEventListener('portfolio-quality-setting', event => {
+    const detail = event.detail || {};
+    qualityMode = detail.mobile ? 'low' : detail.quality || 'auto';
+    if (typeof detail.motion === 'boolean') paused = reduced.matches || detail.motion;
+    resize();
+    updateToggle();
+  });
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; clearMotion(); dirty = true; if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; host.dataset.renderState = 'hidden'; } });
   new IntersectionObserver(entries => { inView = entries[0].isIntersecting; dirty = true;body.leave();wake(); }).observe(host);
   function draw(dt, now) {
