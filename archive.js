@@ -3,13 +3,27 @@ document.querySelectorAll('video').forEach(watchVideo);
 const grid=document.querySelector('#project-grid');
 if(grid){
   const cards=[...grid.querySelectorAll('.archive-card')];
+  const state={category:'all',query:''};
+  const countNode=document.querySelector('[data-result-count]');
+  const apply=()=>{
+    let count=0;
+    cards.forEach(card=>{
+      const text=card.textContent.toLowerCase();
+      const show=(state.category==='all'||card.dataset.group===state.category)&&(!state.query||text.includes(state.query));
+      card.hidden=!show;
+      if(show) count++;
+    });
+    grid.dataset.category=state.category;
+    if(countNode) countNode.textContent=String(count).padStart(2,'0');
+  };
   document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
-    const category=button.dataset.filter;let count=0;
-    cards.forEach(card=>{const show=category==='all'||card.dataset.group===category;card.hidden=!show;if(show)count++;});
-    grid.dataset.category=category;
+    state.category=button.dataset.filter;
     document.querySelectorAll('[data-filter]').forEach(n=>n.setAttribute('aria-pressed',String(n===button)));
-    document.querySelector('[data-result-count]').textContent=String(count).padStart(2,'0');
+    apply();
   }));
+  const search=document.querySelector('#archive-search');
+  search?.addEventListener('input',()=>{state.query=search.value.trim().toLowerCase();apply();});
+  apply();
 }
 const dialog=document.querySelector('#evidence-dialog');
 if(dialog){

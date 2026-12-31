@@ -91,3 +91,10 @@ html,body{max-width:100%;overflow-x:clip}
   .nav nav{gap:7px}
   .language-picker select{width:60px;padding-left:8px;padding-right:15px}
 }
+
+.error-page{min-height:68vh;display:flex;flex-direction:column;justify-content:center;max-width:860px;padding-top:10vh;padding-bottom:12vh}
+.error-page h1{font-size:clamp(58px,9vw,132px);font-weight:400;letter-spacing:-.07em;line-height:.95;margin:28px 0 26px}
+.error-page h1 em{font-family:var(--serif);font-weight:400}
+.error-page>p:not(.eyebrow){max-width:46ch;color:#706a76;font-size:15px;line-height:1.8}
+.error-actions{display:flex;flex-wrap:wrap;gap:20px 34px;margin-top:34px}
+@media(max-width:650px){.error-page{min-height:72vh;padding-top:8vh}.error-page h1{font-size:17vw;letter-spacing:-.045em}.error-page>p:not(.eyebrow){font-size:13px}.error-actions{gap:15px 24px}}

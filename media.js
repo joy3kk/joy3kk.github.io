@@ -78,7 +78,26 @@ function schedulePreparation(video) {
   }
 }
 
+function ensureTranscript(video) {
+  if (typeof video.getAttribute !== 'function' || typeof video.after !== 'function' || typeof document === 'undefined' || typeof document.createElement !== 'function') return;
+  if (video.dataset.accessibleDescription === 'true' || video.nextElementSibling?.classList.contains('video-transcript')) return;
+  const description = video.getAttribute('aria-label') || 'Video content.';
+  const details = document.createElement('details');
+  details.className = 'video-transcript';
+  const summary = document.createElement('summary');
+  summary.textContent = 'Read video description';
+  const paragraph = document.createElement('p');
+  paragraph.textContent = description;
+  paragraph.id = `video-description-${Math.random().toString(36).slice(2)}`;
+  if (typeof details.append !== 'function') return;
+  details.append(summary, paragraph);
+  video.after(details);
+  video.setAttribute('aria-describedby', paragraph.id);
+  video.dataset.accessibleDescription = 'true';
+}
+
 export function watchVideo(video) {
+  ensureTranscript(video);
   const check = () => {
     if (needsPreparation(video)) video.dataset.mediaNeedsPreparation = 'true';
   };
