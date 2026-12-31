@@ -16,32 +16,7 @@
   border-bottom: 1px solid var(--site-line);
 }
 
-/* A small orbit and coral point repeat the portfolio's signature across pages. */
-.site-nav::before,
-.site-nav::after {
-  content: "";
-  position: absolute;
-  bottom: -5px;
-  pointer-events: none;
-  z-index: 2;
-}
-.site-nav::before {
-  left: calc(var(--site-gutter) + 19px);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fa684c;
-  box-shadow: 0 0 0 4px #fa684c16;
-}
-.site-nav::after {
-  left: var(--site-gutter);
-  width: 75px;
-  height: 9px;
-  border-top: 1px solid #756282;
-  border-radius: 50%;
-  transform: rotate(-7deg) skewX(-18deg);
-  opacity: .8;
-}
+/* Navigation decoration is kept quiet so the page content carries the visual focus. */
 .site-nav .brand-star {
   transform-origin: 50% 50%;
   animation: signature-orbit 18s linear infinite;

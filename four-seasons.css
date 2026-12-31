@@ -13,8 +13,8 @@
 .film-media{position:relative;overflow:hidden;border-radius:10px;background:var(--forest-dark)}
 .film-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .film-media video:focus-visible{outline-offset:-5px}
-.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,27,22,.77),rgba(7,29,24,.36) 56%,rgba(7,29,24,.08)),linear-gradient(0deg,rgba(7,29,24,.42),transparent 46%);transition:opacity .35s}
-.hero-copy{color:var(--paper);position:absolute;left:5%;top:10%;pointer-events:none;transition:opacity .35s;max-width:90%}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:transparent;transition:opacity .35s}
+.hero-copy{color:var(--paper);position:absolute;left:5%;top:10%;pointer-events:none;transition:opacity .35s;max-width:90%;text-shadow:0 2px 9px rgba(0,0,0,.62),0 1px 2px rgba(0,0,0,.72)}
 .seasons-page .hero-copy h1,.seasons-page .hero-copy p,.seasons-page .hero-copy .hero-kicker{color:inherit}
 .hero-kicker{display:block;font-size:13px;letter-spacing:.16em;margin-bottom:28px}
 .seasons-page h1{font-size:clamp(58px,8.1vw,130px);font-weight:400;line-height:.97;letter-spacing:-.055em}
@@ -24,7 +24,7 @@
 .play-disc{display:grid;place-items:center;background:var(--rose);color:var(--forest-dark);border-radius:50%;height:76px;width:76px;transition:transform .2s}
 .play-disc svg{width:27px;height:27px;margin-left:-3px}
 .hero-play:hover .play-disc{transform:scale(1.06)}
-.hero-play>span+span{font-size:20px;line-height:1.35}
+.hero-play>span+span{font-size:20px;line-height:1.35;text-shadow:0 2px 8px rgba(0,0,0,.62),0 1px 2px rgba(0,0,0,.72)}
 .hero-play small{display:block;font-size:12px;letter-spacing:.08em;margin-top:8px}
 .film-hero.has-started .hero-shade,.film-hero.has-started .hero-copy{opacity:0}
 .film-hero.has-started .hero-play{visibility:hidden;pointer-events:none}
