@@ -1,4 +1,6 @@
 import './site-optimization.js?v=20261227-mobilefix';
+import './portfolio-upgrades.js?v=20261231-p0';
+import './notes-polish.js?v=20261231-notes';
 
 const KEY='lin-zhuona-curiosity-v1';
 export function cleanClicks(value){return Number.isSafeInteger(value)&&value>=0?Math.min(value,1e12):0;}

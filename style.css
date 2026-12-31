@@ -98,3 +98,34 @@ html,body{max-width:100%;overflow-x:clip}
 .error-page>p:not(.eyebrow){max-width:46ch;color:#706a76;font-size:15px;line-height:1.8}
 .error-actions{display:flex;flex-wrap:wrap;gap:20px 34px;margin-top:34px}
 @media(max-width:650px){.error-page{min-height:72vh;padding-top:8vh}.error-page h1{font-size:17vw;letter-spacing:-.045em}.error-page>p:not(.eyebrow){font-size:13px}.error-actions{gap:15px 24px}}
+
+/* Making notes use a compact editorial rhythm on narrow screens. */
+@media (max-width: 650px) {
+  .making-notes .notes-grid {
+    margin-top: 28px;
+    border: 0;
+    background: transparent;
+  }
+
+  .making-notes .note-card,
+  .making-notes .note-card:last-child {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 13px;
+    min-height: 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .making-notes .note-card:last-child { border-bottom: 1px solid var(--line); }
+  .making-notes .note-index { grid-column: 1; grid-row: 1; padding-top: 4px; }
+  .making-notes .note-card h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: 22px; line-height: 1.2; }
+  .making-notes .note-card p { grid-column: 2; grid-row: 2; margin: 0; font-size: 12px; line-height: 1.75; }
+  .making-notes .note-card a { grid-column: 2; grid-row: 3; margin: 2px 0 0; }
+}
+
+@media (hover: none) {
+  .making-notes .note-card:hover { background: var(--paper); }
+}
